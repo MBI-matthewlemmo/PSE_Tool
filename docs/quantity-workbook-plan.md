@@ -1,0 +1,25 @@
+# Standard Project Quantity and Estimate Workbook
+
+Approved by the user on 2026-10-07. Build in the existing PSE_Tool checkout as requested; preserve pre-existing work and all external sources. This is independent of the companion website.
+
+## Deliverables
+
+Two populated demonstration workbooks in `workbooks/quantity-standard`: `PSE-Quantity-Desktop.xlsm` and `PSE-Quantity-Browser.xlsx`. Ordinary worksheet formulas own all quantity/estimate calculations. Desktop macros add rows with stable IDs, record reviews, append accepted baselines, and append change explanations. Browser users perform equivalent table/paste-values operations. Do not change Office security settings. Illustrative inputs/specification placeholders are clearly identified. No live ORD/ECMS/AutoTAB integrations.
+
+## Task 1: Shared workbook and demonstration
+
+Create a maintainable artifact-tool JS builder and meaningful tests. Include Project & Estimate (project metadata, item register, rounded pay totals and prices), seven Excel-Table discipline schedules (Roadway/Drainage, E&S, Signing, Pavement Markings, MPT, Signals, Lighting), detailed workups with embedded sketch, frozen baseline/review records, and change log/manual capture instructions. Each calculation has stable Calc ID, pay item, location/alignment/station/phase, source revision/evidence, measurement method, visible typed inputs and units, preparer, calculated quantity, review state. Handle missing vs zero, duplicate IDs, units, missing evidence, retired scope, additions, unchanged totals with changed inputs, changed item rounding/price. Keep historical snapshots values-only and appendable. Rounding occurs once at item aggregate; no universal PennDOT rule assumed. Incidental and lump-sum components never extend separately in the bid estimate. MPT explicitly handles peak/sum/device-days/manual; markings show run length/stripes/coverage/payment basis. Sources are layout references, not invented authority.
+
+Export `PSE-Quantity-Browser.xlsx` and `workbook-contract.json` describing tables, columns, capture/review row shapes, prefix mapping and action locations for native macro packaging. Keep a one-definition generator; no copied workbook logic. Use formula-based current capture rows aligned with append-only baseline rows so browser users can paste values. Comparison keys include revision and stable ID and capture raw inputs, formulas, item assignment, units, evidence revision, payment status and quantities. Preserve old history when selecting/appending baselines. Provide populated baseline B001 plus subsequent modifications/additions/retired scope and a sample change log. Selective review must invalidate upon input/method/formula/source changes. Prices and item rounding have separate frozen item records. Native ordinary Excel formula compatibility preferred over complex spills. Avoid hardcoded row-address summation and use structured table references for expandability.
+
+Verify independent quantities/estimate, edits, row insertion/sort, zero/missing/duplicate inputs, rounding, history. Render every sheet; keep readable 11x17 landscape schedules and letter workups. Core layout generated with artifact-tool; native Excel may finalize unsupported print/native settings. Emit test/render evidence under a support subfolder, not extra workbook deliverables.
+
+## Task 2: Native desktop packaging and workflow verification
+
+Use installed Excel COM in a newly created hidden owned instance. Open only newly generated local workbooks, never original reference workbooks. Read contract, add readable VBA module and four buttons (Add Calculation, Record Check, Capture Baseline, Record Change); save macro-enabled desktop copy. Commands operate on ThisWorkbook only, with prompt-driven actions and parameterized cores for tests. Build baseline append atomically: validate keys/status and accepted review tokens before mutation; preserve previous records. Capture review by key and frozen input signature so editing a measurement reopens review. Add IDs as literal values with collision checks; never ROW-based. Record change author/date/reason by Calc ID. Failure restores Excel state and reports error, no silent success. No security registry changes or unrelated Excel session control.
+
+Verify macro cores in disposable copies, buttons assigned, multiple baseline retention, selected review, retirement/new rows, changed inputs equal total, source/formula edits, blank/zero/duplicate IDs, price and rounding deltas, sort/insertion expansion, xlsm/xlsx parity. Native-finalize print settings and cached formulas. Report browser verification limits if no connected editable Excel web session is available. Recheck source hashes. Store readable VBA, build script, usage README and verification report alongside support assets.
+
+## Task 3: Independent review and delivery
+
+Request fresh review of builder/formulas/macros/tests against this plan. Fix substantive findings, rerun affected checks, open the generated workbook for the user and provide both output citations. Do not publish internal source examples or change the website. Keep generated artifacts and source scripts in PSE_Tool.

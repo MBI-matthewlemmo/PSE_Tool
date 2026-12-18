@@ -1,0 +1,12 @@
+{
+  "runs": [
+    {
+      "date": "2026-10-06",
+      "indexed_files": 8,
+      "ast_api_input_tokens": 0,
+      "ast_api_output_tokens": 0,
+      "host_semantic_tokens": null,
+      "note": "Host session token usage not measured"
+    }
+  ]
+}
