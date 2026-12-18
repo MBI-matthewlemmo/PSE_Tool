@@ -1,0 +1,188 @@
+{
+  "source_access": "read-only; local copies byte-identical",
+  "files": [
+    {
+      "name": "Blair_Mill_Ph3_CADD_Comments_Sign_Tab_Reconciliation.xlsx",
+      "source": "C:\\Users\\matthew.lemmo\\Downloads\\Blair_Mill_Ph3_CADD_Comments_Sign_Tab_Reconciliation.xlsx",
+      "local_path": "resources\\project-examples\\Blair_Mill_Ph3_CADD_Comments_Sign_Tab_Reconciliation.xlsx",
+      "sha256": "9fc5b215c9ba371b531e3ab187156f21fb828f358b614b9fca0c6e5972aebc35",
+      "size": 14262,
+      "source_last_modified_ns": 1789138899444867300,
+      "authority": "project example; not verified regulatory policy"
+    },
+    {
+      "name": "pavement_layers_by_segment_offset.xlsx",
+      "source": "C:\\Users\\matthew.lemmo\\Downloads\\pavement_layers_by_segment_offset.xlsx",
+      "local_path": "resources\\project-examples\\pavement_layers_by_segment_offset.xlsx",
+      "sha256": "b387aa60edf880b698348491a28e36b2af9a997d3de244f0ee9a0054f34d2519",
+      "size": 27278,
+      "source_last_modified_ns": 1785247389047405800,
+      "authority": "project example; not verified regulatory policy"
+    },
+    {
+      "name": "HLR_ADA Book2.xlsx",
+      "source": "C:\\Users\\matthew.lemmo\\Downloads\\HLR_ADA Book2.xlsx",
+      "local_path": "resources\\project-examples\\HLR_ADA Book2.xlsx",
+      "sha256": "47ae53151a9aa1cfcaf926a534d4a6d4215ab783c1cee65de4aa79972310cd2f",
+      "size": 221320,
+      "source_last_modified_ns": 1778778421584920300,
+      "authority": "project example; not verified regulatory policy"
+    },
+    {
+      "name": "PennDOT_HOP397809_Comments.xlsx",
+      "source": "C:\\Users\\matthew.lemmo\\Downloads\\PennDOT_HOP397809_Comments.xlsx",
+      "local_path": "resources\\project-examples\\PennDOT_HOP397809_Comments.xlsx",
+      "sha256": "d93890919fbaf8cee6909d5b26d6cf0f0986429edcd8c04da30c00d1b88fdc7c",
+      "size": 15400,
+      "source_last_modified_ns": 1782242995839923900,
+      "authority": "project example; not verified regulatory policy"
+    },
+    {
+      "name": "HLR PH1_Sign PM Plans_08.05.2026.pdf",
+      "source": "C:\\Users\\matthew.lemmo\\Downloads\\HLR PH1_Sign PM Plans_08.05.2026.pdf",
+      "local_path": "resources\\project-examples\\HLR PH1_Sign PM Plans_08.05.2026.pdf",
+      "sha256": "2c6345cbc6f65f4a9b0f62cbe795b3e5f309bacca6e2e79eb1432c39156d99e3",
+      "size": 4391627,
+      "source_last_modified_ns": 1785934855148559700,
+      "authority": "project example; not verified regulatory policy"
+    },
+    {
+      "name": "HLR PH1_Sign PM Plans_08.17.20261.pdf",
+      "source": "C:\\Users\\matthew.lemmo\\Downloads\\HLR PH1_Sign PM Plans_08.17.20261.pdf",
+      "local_path": "resources\\project-examples\\HLR PH1_Sign PM Plans_08.17.20261.pdf",
+      "sha256": "8ce36e1224e9192b98e44e91b3b8ea54c7575b5b45130a58f263993166aa37ca",
+      "size": 4518689,
+      "source_last_modified_ns": 1786981238702305200,
+      "authority": "project example; not verified regulatory policy"
+    },
+    {
+      "name": "02-462026 BMILL_PH3_MPT_GenNotes.pdf",
+      "source": "C:\\Users\\matthew.lemmo\\Downloads\\02-462026 BMILL_PH3_MPT_GenNotes.pdf",
+      "local_path": "resources\\project-examples\\02-462026 BMILL_PH3_MPT_GenNotes.pdf",
+      "sha256": "85fa99687d1e25abc67ed078d84378e67a8e18a5198ae498c82bd70cc4f51749",
+      "size": 1341688,
+      "source_last_modified_ns": 1789561038345077000,
+      "authority": "project example; not verified regulatory policy"
+    },
+    {
+      "name": "d-4401.xlsm",
+      "source": "C:\\Users\\matthew.lemmo\\Downloads\\d-4401.xlsm",
+      "local_path": "resources\\project-examples\\d-4401.xlsm",
+      "sha256": "c5cc22b0049eebf6ba643a9448f97798d5207b2eec184cbc516487cac5faedd3",
+      "size": 476605,
+      "source_last_modified_ns": 1786133552274686200,
+      "authority": "project example; not verified regulatory policy"
+    },
+    {
+      "name": "cs-4401.xlsm",
+      "source": "C:\\Users\\matthew.lemmo\\Downloads\\cs-4401.xlsm",
+      "local_path": "resources\\project-examples\\cs-4401.xlsm",
+      "sha256": "e9b7de7a8c42852c892f3d06860824c02f6f1d8ce519a0651890c6db1e564920",
+      "size": 646821,
+      "source_last_modified_ns": 1786133553429344100,
+      "authority": "project example; not verified regulatory policy"
+    }
+  ],
+  "reference_review_date": "2026-10-07",
+  "reference_files": [
+    {
+      "name": "Digital Delivery Model Review Guide_DRAFT-SUBMITTED.pdf",
+      "local_path": "resources\\Digital Delivery Model Review Guide_DRAFT-SUBMITTED.pdf",
+      "provenance": "User supplied directly in resources; original external source not supplied",
+      "sha256": "4e002e94df1c8e6fe8b9111a10dfc44e0c1d2b9daf4df97405e22ef128789cf7",
+      "size": 17386028,
+      "last_modified_utc": "2025-10-03T17:28:18.2089995Z",
+      "page_count": 163,
+      "version": "Draft, February 2025",
+      "authority": "PennDOT-branded draft review guidance; publication status and project applicability unverified",
+      "relevant_pdf_pages": [60, 69, 76, 133],
+      "description": "Civil quantities, Excel report exports by area/alignment, element properties and model-linked review forms. Pay-item coverage is described as work in progress."
+    },
+    {
+      "name": "digital_delivery_interim_guidelines.pdf",
+      "local_path": "resources\\digital_delivery_interim_guidelines.pdf",
+      "provenance": "User supplied directly in resources; original external source not supplied",
+      "sha256": "55abaeef977afcf5da0512b5e67d97269d32e3bb299ec965f0ba0ce01043ef31",
+      "size": 6895412,
+      "last_modified_utc": "2026-10-01T01:09:29.6883168Z",
+      "page_count": 180,
+      "version": "Version 2.4, February 28, 2023",
+      "authority": "PennDOT interim guidance; currency and project applicability unverified",
+      "relevant_pdf_pages": [24, 34, 35, 61],
+      "description": "Model detail/information designations qualify the reliability of extracted quantities. The Design Quantities section is explicitly reserved for future expansion. File timestamps do not establish publication currency."
+    },
+    {
+      "name": "ord-manual17-feature-definitions_1.pdf",
+      "local_path": "resources\\ord-manual17-feature-definitions_1.pdf",
+      "provenance": "User supplied directly in resources; original external source not supplied",
+      "sha256": "b71d00e5ff6dc4237cae582126e0ac8a3454388ca0ea4583b20c414bb12b8da4",
+      "size": 5012552,
+      "last_modified_utc": "2025-05-21T11:04:43.8075734Z",
+      "page_count": 30,
+      "version": "October 2022; ORD 2021 R2 Update 10, 10.10.21.04; WorkSpace 10.10.1V",
+      "authority": "FHWA/FLH workspace training reference; not a PennDOT feature-code standard",
+      "relevant_pdf_pages": [3, 16, 17, 18],
+      "description": "Explains Feature Definition versus Feature Name, grouping quantities by mesh feature definition, and Volume Option behavior. The document explicitly uses FLH naming and workspace conventions."
+    },
+    {
+      "name": "PENNDOT _Digital Delivery Model Review Guide_DRAFT-SUBMITTED.pdf",
+      "local_path": "resources\\PENNDOT _Digital Delivery Model Review Guide_DRAFT-SUBMITTED.pdf",
+      "provenance": "User supplied directly in resources; original external source not supplied",
+      "sha256": "4e002e94df1c8e6fe8b9111a10dfc44e0c1d2b9daf4df97405e22ef128789cf7",
+      "size": 17386028,
+      "last_modified_utc": "2025-10-03T19:10:50.3675051Z",
+      "page_count": 163,
+      "version": "Draft, February 2025",
+      "authority": "PennDOT-branded draft review guidance; publication status and project applicability unverified",
+      "duplicate_of": "resources\\Digital Delivery Model Review Guide_DRAFT-SUBMITTED.pdf",
+      "description": "SHA-256-identical duplicate of the other model review guide; preserved under its supplied filename."
+    },
+    {
+      "name": "PENNDOT_ORD Current_Modeling_Standards_Manual.pdf",
+      "local_path": "resources\\PENNDOT_ORD Current_Modeling_Standards_Manual.pdf",
+      "provenance": "User supplied directly in resources; original external source not supplied",
+      "sha256": "37c5b918b6e5b6c20d5e6987714c3daef385867578d285d18f44b93c51284220",
+      "size": 7078027,
+      "last_modified_utc": "2025-10-21T14:46:41.8626284Z",
+      "page_count": 230,
+      "version": "Draft Edition, August 2025 Change No. 6",
+      "authority": "PennDOT modeling standards draft; publication status and project applicability unverified",
+      "relevant_pdf_pages": [1, 5, 6, 19],
+      "description": "PennDOT naming, features, levels, libraries and modeling metadata. Lists PennDOT_Item_Types.dgnlib and Master_Item_Table.xlsx, but those library files and their schemas are not supplied by this PDF."
+    },
+    {
+      "name": "Quantifying Cells in ORD 2.docx",
+      "local_path": "resources\\Quantifying Cells in ORD 2.docx",
+      "provenance": "User supplied directly in resources; original external source not supplied",
+      "sha256": "6132bcf7a8156201df069ac6c62333672b310e0d887852d26daf831d272e512b",
+      "size": 1170134,
+      "last_modified_utc": "2026-10-07T16:47:47.3357975Z",
+      "version": "Undated workflow; no edition verified",
+      "authority": "Michael Baker International-branded workflow example; not verified PennDOT policy",
+      "description": "MicroStation Reports workflow counts cells by Cell Name and exports Cell Name/Origin coordinates to Excel. It cannot include alignment station/offset, and Excel export does not preserve report sorting. Reference-attachment selection controls the counted scope."
+    },
+    {
+      "name": "Quantities and Earthwork Reporting.pdf",
+      "local_path": "resources\\Quantities and Earthwork Reporting.pdf",
+      "provenance": "User supplied directly in resources; original external source not supplied",
+      "sha256": "4645df9a97525c995cf750bd5e675d28244d4d40504af91a0bdc712ef30caa95",
+      "size": 2726468,
+      "last_modified_utc": "2024-04-26T18:50:11.3891312Z",
+      "page_count": 47,
+      "version": "Training for ORD CONNECT 2022 Release 3, 10.12.02.4",
+      "authority": "PennDOT training guide; software/workspace currency and project applicability unverified",
+      "relevant_pdf_pages": [6, 17, 20, 23, 24, 25, 26, 27, 28, 29, 30, 35, 37, 39],
+      "description": "Distinguishes approximate average-end-area Component Quantities from 3D Element Component Quantities; covers separate cut/fill meshes and named-boundary reports. Report format settings affect displayed volume units."
+    }
+  ],
+  "existing_reference_files": [
+    "Old/408_2026_ie.pdf",
+    "Old/408_2020_11.pdf",
+    "Old/ECMS_0201_Items.csv",
+    "Old/PDDownloadFile.csv"
+  ],
+  "excluded": [
+    "Archived executable programs",
+    "Malformed master catalog as authoritative input"
+  ]
+}
