@@ -1,0 +1,5 @@
+# Core application uses Python 3.12+ standard library.
+# Optional PostgreSQL deployment: pip install "psycopg[binary]>=3,<4"
+# Document exports use the bundled Codex runtime or:
+# pip install python-docx reportlab
+# XLSX exports use bundled @oai/artifact-tool, with documented fallback.

@@ -1,0 +1,10 @@
+[project]
+name = "pse-companion"
+version = "0.1.0"
+description = "PennDOT quantity, specification and estimating companion"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3,<4"]
+

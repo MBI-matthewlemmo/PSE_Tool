@@ -3,7 +3,7 @@
 Graphify 0.9.77 is installed with pipx. The executable is:
 `C:\Users\matthew.lemmo\.local\bin\graphify.exe`
 
-The initial graph indexes all seven Python scripts in `Old/` and the project resource guide `Additional Resources.txt`. It describes archived automation and proposed resource integrations, rather than a finished estimating application. Statements from the resource guide are not independently verified PennDOT requirements.
+The graph now includes the quantity, review, source, costing and export application code. The resource-guide semantic layer remains proposal context; its statements are not independently verified PennDOT requirements. Runtime data, evidence copies, dependencies and output packages are excluded by `.graphifyignore`.
 
 ## Register Graphify with this project
 
@@ -38,6 +38,8 @@ After Python changes, refresh the code layer:
 The code extraction preserves the existing semantic layer. `--no-label` avoids separate LLM calls for community naming; Codex can name the communities from their contents. After resource-guide changes, ask Codex to refresh the semantic layer too.
 
 ## Initial coverage
+
+The final code refresh contains 463 nodes and 1,446 edges. This includes domain calculations, the transactional service and HTTP API, native interface, exporter and workflow verification script. Runtime data, copied project examples and generated deliverables remain excluded.
 
 - Included: seven archived Python scripts and `Additional Resources.txt`.
 - Excluded: the other seven archived text files, including the large specification text and code snapshots.
