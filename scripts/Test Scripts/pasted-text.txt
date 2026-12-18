@@ -1,0 +1,111 @@
+# Mapwright / copilot1.js — Implementation Plan New 8/13/2026
+
+**Legend**
+- 🔵 **STATED** — directly from the operator's notes, no interpretation added
+- 🟡 **INFERRED** — a reasonable operationalization of a stated requirement (flagged so it can be corrected, not silently treated as spec)
+- 🔴 **DECISION NEEDED** — genuinely unresolved in the notes; nothing should be built against this until it's answered
+
+Nothing in this plan invents new scope beyond what the notes imply. Where something needed to be operationalized (e.g. "run a bug/security check" → concrete steps), it's tagged 🟡 so you can strike or edit it before this goes to Codex.
+
+---
+
+## Phase 0 — Hard Constraints (apply to every phase below)
+
+🔵 Audit.js must never touch the original ledger — no writes, renames, or overwrites, in any of its modes.
+🔵 Archive a backup of the original ledger before running the updated Audit.js, "just in case something happens."
+🔵 Run a bug/security check on Audit.js specifically for this before every step that touches ledger-adjacent code.
+🟡 Operationalizing "run a bug/security check": grep the codebase for every place a ledger path is written to, confirm Audit Mode outputs can't resolve to that path, and do one dry run against copies of the files before running against the real ledger.
+🔵 The existing project workspace stays fully functional and untouched — the reorg (Phase 9) happens in a new, separate location.
+
+---
+
+## Phase 1 — Operator Tasks (blocking; Codex work does not start until these are done)
+
+🔵 2. Test `copilot1-test` and determine whether its changes are actual improvements. - seems not the case consider evaluating what, if anything was improved 
+🔵 3. Review the Fuse prompts and revise where needed. - Still need to review and consider implementing 'Gemini API Logs and Datasets' in Google API Studio
+🔵 4. Run Audit.js exclusively against ACORNS-ALLBLK — priority backlog for August.
+🔵 5. New priority for mapping is mapping entries with the most views. When setting up sort/filter parameters is sort by 'Views' in row walkers Ascending to descending. We will invest in a dry-run or copilot mode for these until we get to <250 views considering these are operationally significant maps.  
+
+
+---
+
+## Phase 2 — Codex Diagnostic Work (starts only after Operator steps 1–3 are done)
+
+### 2.1 Stats.js
+🔵 Diagnose why it broke, then fix it.
+
+### 2.2 review.js
+Review.js sucks as does our implementation/execution of mapping dry-run. Personally it is not worth the time, effort, or costs associated with fixing this script..
+We will not plan on implementing a execute dry-run cache... Instead we will continue using dry-run as it operates now and it will output a review excel spreadsheet like we have done before (although this is not currently incorporated into the pipeline at this time)... 
+
+### 2.3 Login / session handling
+🔵 The program should try to reopen an existing session before forcing a new login.
+🔵 It should detect when a new session is actually required vs. when the existing one is still valid.
+🔵 It should detect login/database-access API errors specifically (not just generic failures).
+🔵 Clearing cookies/site data is a known fix for a stuck login state — the program should be able to do this and then re-enter the login stage.
+🔵 Evaluate Playwright for automating this detection/navigation/reset flow.
+🟡 Credentials/tokens/cookies should not be written to plaintext logs — standard practice, not stated, but worth confirming before Playwright automation touches auth state.
+
+---
+
+## Phase 3 — Wizard / Mode Restructuring
+
+### 3.1 Auto Mode
+🔵 Auto Mode's sub-prompt currently offers 1) Follow 2) Resume 3) Dry-run cache — **remove option 3.**
+
+### 3.2 Dry-Run Mode
+🔵 Move the removed function into Dry-Run Mode's sub-prompt as: 1) Follow 2) Resume 3) Review — approve dry-run maps. 
+
+---
+
+## Phase 9 — Scheduled Tasks
+
+🔵 Remove existing Windows scheduled task the 'Dry-Run task 10:00 PM' 
+🔵 Implement Auto-Run Task that starts at 8pm that targets ACORNS-ALLBLK source and maps those entries autonomously. That only runs for 6 hours. 
+🔵 New task: run New Entries Only Audit Mode on the 1st of every month.
+
+
+---
+
+## Phase 10 — Workspace Reorganization
+
+🔵 Codex will ensure nothing gets moved or replaced or changed in the existing workspace. With the goal that the new location of the program runs exactly as it does currently just contained in it's own workspace...
+🔵 Codex plans a full reorg: new isolated project location, new workspace folder is titled 'Mapright'
+🔵 Copy and Paste ONLY for this reorg into the new workspace from the old. Files only Critical to copilot1.js's operation - consider reviewing and operating according to graphify which has been updated..  — (Again original workspace stays untouched as a fallback). 
+🔵 Goal: New clean workspace with only session logs + files critical to running copilot1.js; no legacy/outdated tools.
+🔵 Rename `copilot1.js` → `Mapright.js`, officially replacing the existing `Mapright.js`. 
+🔵 Before renaming: review what the *existing* Mapright.js does that copilot1.js doesn't, and carefully evaluate consequences/regressions of the rename.
+🔵 Ask as many questions as needed to fully understand this task before starting.
+🔵 Update all output paths, session logs, and file references to point at the new workspace.
+
+---
+
+## Phase 11 — Long-Term: Self-Improvement / Agentic Branch
+
+This is exploratory, not committed work — the notes frame it as "if this all works out."
+
+🔵 Evaluate agents/loops/other AI tooling to help the program self-improve: security review, bug detection, mapping-logic review.
+🔵 Known architectural gap: the program currently treats prior ledger entries (via canonical-name matching) as ground truth, with no distinction between what the operator manually mapped vs. what the program mapped and might have gotten wrong.
+🔵 A full rewrite might yield a better outcome, but too much time/money/work is already invested — so the direction is to make the *existing* program self-improving/self-learning and production-ready instead.
+🔵 The mapper's core workflow, unchanged: (1) read Content MDM entry metadata (unreliable/incomplete) → (2) identify the underlying media, or determine it's not identifiable → (3) search Aurora's catalog (current regex-based search is rigid and a known weak point) → (4) determine match.
+🔵 Consider a separate experimental branch — e.g. `Mapright-Agentic.js` — where agents continuously test/revise, kept apart from the production Mapright.js.
+
+---
+
+## Build Order (dependency chain only — nothing added)
+
+1. Operator: dry-run review, copilot1-test evaluation, Fuse prompt review
+2. Codex: fix Stats.js
+3. Codex: explain review.js
+4. Codex: improve login/session handling
+5. Codex: remove option 3 from Auto Mode; add Review sub-option to Dry-Run Mode (pending review.js findings + your decision on approval markers)
+6. Codex: build Audit.js Target Source mode
+7. Operator: run Target Source Audit on ACORNS-ALLBLK → validate acorns_ledger
+8. Codex: build source-specific ACORNS Dry-Run with cache-based resume
+9. Codex: build + test Review Mode; supervised first production batch, confirm both ledgers update
+10. Process ACORNS-ALLBLK backlog, then >100-view entries
+11. Update nightly task to 8 PM + source-specific dry-run; add monthly New Entries audit task (pending your decision on "new" definition)
+12. Operator: external backup; Codex: plan + execute isolated reorg and rename
+
+---
+

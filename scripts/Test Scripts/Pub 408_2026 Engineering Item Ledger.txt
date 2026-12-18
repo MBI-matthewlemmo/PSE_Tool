@@ -1,0 +1,53 @@
+# Pub 408/2026 Engineering Item Ledger
+
+## Summary
+
+Produce a filterable Excel workbook, matching CSV tables, and a consolidated JSON dataset using the supplied [2026 Initial Edition](C:/Users/matthew.lemmo/.claude/claude-workspace/PSE_Tool/Old/408_2026_ie.pdf).
+
+Cover all 343 specification sections, relevant appendices and designated special provisions, and all 12,530 local ECMS item codes. Include engineering requirements and available historical bids. Label later 2026 changes as **unchecked**.
+
+## Extraction and item mapping
+
+- Extract all 1,522 PDF pages, preserving section headings, nested clause references, printed page numbers, and one-based PDF page numbers. Reconcile the section inventory against the complete table of contents.
+- Capture description, materials, construction, measurement, payment, incidental work, testing, acceptance, certifications, submittals, warranty requirements, and referenced standards.
+- Store concise summaries alongside the complete supporting clause text. Retain conditions, exceptions, numerical limits, units, and cross-references. Visually check tables, formulas, and flowcharts before interpreting them.
+- Use the existing cleaned ECMS catalog. Preserve codes and leading zeroes, descriptions, original and normalized units, historical status, discipline, source rows, and available use dates. Supplement the seven Section 0201 records with dates from their detailed export.
+- Link an ECMS prefix to the corresponding numbered specification section where present. The initial reconciliation identifies 8,917 such items and 3,613 without a direct section match.
+- Label these as section-level links, rather than verified matches to individual payment clauses. Preserve unmatched items and record evidence-based candidate links separately. Do not automatically subtract 2000 from legacy prefixes or transfer requirements based on similar descriptions.
+- Record incidental, included, separately paid, and referenced-work relationships with their exact conditions and source clauses. Apply a relationship to an individual item only when its description and unit establish the match.
+
+## Deliverables and data interfaces
+
+Save the package under [outputs/pub408-2026](C:/Users/matthew.lemmo/.claude/claude-workspace/PSE_Tool/outputs/pub408-2026).
+
+Create `Pub408-2026-Item-Ledger.xlsx` with these tabs:
+
+- **Item Ledger:** one row per exact ECMS code, catalog metadata, section links, applicable payment references, mapping notes, and bid-history availability.
+- **Section Reference:** section titles, division, engineering summaries, and links to detailed requirements.
+- **Requirements:** clause identifiers, headings, requirement categories, complete text, and page references.
+- **Relationships:** parent work, related work, payment relationship, conditions, and supporting references.
+- **Bid History:** the 103 unique observations from the original bid download, covering six Section 0201 codes in District 06 during 2022–2025.
+- **Coverage:** section reconciliation, mapping counts, extraction issues, unresolved references, and missing information.
+- **Read Me:** edition, effective date, source inventory and hashes, field definitions, mapping method, and the unchecked-update note.
+
+Export matching `items`, `sections`, `requirements`, `relationships`, `bids`, `sources`, and `coverage` CSV tables. Provide `Pub408-2026-Ledger.json` containing those collections plus the page-text archive.
+
+Use stable item, section, and requirement identifiers across formats. Keep missing values blank in Excel/CSV and null in JSON. Split lengthy requirement text into numbered continuation records without truncation.
+
+Exclude the price-history file that repeats identical observations across seven codes. Preserve actual bid dates, quantities, units, prices, and bid ranks; do not calculate recommended prices.
+
+## Verification and acceptance
+
+- Reconcile all specification sections and account for every source page, including appendices and diagrams.
+- Confirm 12,530 unique item codes survive export and mapping counts reconcile.
+- Check Section 201’s conditional incidental payment, Section 601’s included pipe work, Section 930’s separate post payment, and Section 960’s separately paid marking removal.
+- Test multiline headings, optional punctuation such as `496.4.`, nested clauses, multiple payment units, and sections without standard construction/payment headings.
+- Verify every populated engineering assertion has a source clause and page reference. Keep unresolved interpretations visible.
+- Reconcile the 103 bid observations against the original download and confirm matching records across Excel, CSV, and JSON.
+- Reopen the workbook and visually review every tab, including filters, frozen identifiers, readable text, and source links.
+
+## Assumptions
+
+The package serves engineering reference and future PSE integration. It does not modify the application or existing workbooks. Historical ECMS status does not establish current availability.
+
+Automatic approval review prevented the online update check because its API deployment returned HTTP 404. As selected, delivery proceeds from the local Initial Edition with that verification gap explicitly recorded.

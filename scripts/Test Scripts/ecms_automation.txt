@@ -1,0 +1,156 @@
+﻿from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.support.ui import WebDriverWait, Select
+from selenium.webdriver.support import expected_conditions as EC
+from bs4 import BeautifulSoup
+import pandas as pd
+import time
+from datetime import datetime, timedelta
+import re
+
+# ===== CONFIGURATION =====
+CHROMEDRIVER_PATH = r"C:\Users\matthew.lemmo\Downloads\chromedriver-win64\chromedriver.exe"
+ECMS_URL = "https://www.ecms.penndot.pa.gov/ECMS/"
+USERNAME = "mbj_matthewlemmo"
+PASSWORD = "08061Clyde2016!"
+FILTER_DISTRICT = "06"
+# =======================
+
+KNOWLEDGE_BASE_FILE = r"C:\Users\matthew.lemmo\Downloads\ECMS_Prefix_Knowledge_Base.csv"
+
+print("="*80)
+print("PHASE 1: DISCOVERING ALL ITEM PREFIXES FROM MASTER LIST")
+print("="*80)
+
+options = webdriver.ChromeOptions()
+service = Service(CHROMEDRIVER_PATH)
+driver = webdriver.Chrome(service=service, options=options)
+
+all_prefixes = {}
+
+def handle_alert():
+    try:
+        alert = WebDriverWait(driver, 2).until(EC.alert_is_present())
+        alert.accept()
+        time.sleep(1)
+        return True
+    except:
+        return False
+
+try:
+    print("\n1. Login...")
+    driver.get(ECMS_URL)
+    time.sleep(2)
+    driver.find_element(By.NAME, "userid").send_keys(USERNAME)
+    driver.find_element(By.NAME, "password").send_keys(PASSWORD)
+    driver.find_element(By.NAME, "login").click()
+    time.sleep(3)
+    print("   ✓ Logged in")
+    handle_alert()
+    
+    print("\n2. Navigating to Item Price History...")
+    driver.get("https://www.ecms.penndot.pa.gov/ECMS/SVITMPriceHistory?action=ShowSearch")
+    time.sleep(3)
+    handle_alert()
+    
+    print("\n3. Opening Item Prefix lookup (magnifying glass button)...")
+    
+    # Click the magnifying glass lookup button next to Item Prefix
+    lookup_btn = driver.find_element(By.XPATH, "//img[@alt='Item Prefix lookup']")
+    lookup_btn.click()
+    time.sleep(3)
+    
+    # Switch to popup window
+    original_window = driver.current_window_handle
+    WebDriverWait(driver, 10).until(EC.number_of_windows_to_be(2))
+    
+    all_windows = driver.window_handles
+    popup_window = [w for w in all_windows if w != original_window][0]
+    driver.switch_to.window(popup_window)
+    time.sleep(2)
+    
+    print("   ✓ Lookup popup opened")
+    
+    # Navigate all pages of the prefix list
+    page = 1
+    
+    while True:
+        print(f"   Page {page}: Extracting prefixes...")
+        soup = BeautifulSoup(driver.page_source, 'html.parser')
+        table = soup.find('table', {'class': 'body'})
+        
+        if table:
+            rows = table.find_all('tr')[1:]  # Skip header
+            prefixes_on_page = 0
+            
+            for row in rows:
+                cells = row.find_all('td')
+                if len(cells) >= 2:
+                    # First cell = prefix code, second cell = description
+                    prefix_code = cells[0].text.strip()
+                    description = cells[1].text.strip() if len(cells) > 1 else ""
+                    
+                    if prefix_code and prefix_code not in all_prefixes:
+                        all_prefixes[prefix_code] = description
+                        print(f"      Found: {prefix_code} - {description}")
+                        prefixes_on_page += 1
+            
+            print(f"      Prefixes found on page: {prefixes_on_page}")
+            
+            # Try to click Next button
+            try:
+                next_btn = driver.find_element(By.XPATH, "//a[contains(@href, 'action=next')]")
+                print(f"      Next button found, clicking...")
+                next_btn.click()
+                time.sleep(3)
+                page += 1
+                print(f"   Moving to page {page}...")
+            except Exception as e:
+                print(f"   ✓ Reached last page (total pages: {page})")
+                break
+        else:
+            print(f"   No table found")
+            break
+    
+    # Close popup and return to main window
+    driver.close()
+    driver.switch_to.window(original_window)
+    time.sleep(2)
+    
+    # Save knowledge base
+    if all_prefixes:
+        prefixes_list = sorted(list(all_prefixes.keys()))
+        print(f"\n✅ DISCOVERED PREFIXES:")
+        print(f"   Total unique prefixes: {len(prefixes_list)}")
+        print(f"   Prefixes: {prefixes_list}\n")
+        
+        for prefix in prefixes_list:
+            print(f"   {prefix} - {all_prefixes[prefix]}")
+        
+        # Save to CSV
+        df_prefixes = pd.DataFrame([
+            {'Prefix': prefix, 'Description': all_prefixes[prefix]} 
+            for prefix in sorted(all_prefixes.keys())
+        ])
+        df_prefixes.to_csv(KNOWLEDGE_BASE_FILE, index=False)
+        print(f"\n✅ Knowledge base saved: {KNOWLEDGE_BASE_FILE}")
+        
+        # Summary
+        print(f"\n" + "="*80)
+        print(f"KNOWLEDGE BASE SUMMARY")
+        print(f"="*80)
+        print(f"Total prefixes found: {len(all_prefixes)}")
+        print(df_prefixes.to_string(index=False))
+        
+    else:
+        print("\n⚠️ No prefixes found")
+
+except Exception as e:
+    print(f"\n❌ ERROR: {e}")
+    import traceback
+    traceback.print_exc()
+
+finally:
+    input("\nPress Enter to close...")
+    driver.quit()

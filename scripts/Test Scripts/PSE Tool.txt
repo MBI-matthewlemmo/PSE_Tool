@@ -1,0 +1,305 @@
+# PennDOT quantity, specification, and estimating companion
+
+## 1. Product baseline
+
+Build a shared internal web app for preparing engineers, with independent QA/QC review throughout the workflow.
+
+The first release produces a **review package containing traceable quantities, item specifications and justifications, cost estimates, supporting evidence, and approval history**. It supports file-based ORD imports and manual calculations or snapshots.
+
+Review occurs at three levels: calculation/takeoff group → pay item → discipline package. Changes reopen affected approvals and their dependent summaries; unrelated accepted work retains its approval.
+
+AutoTAB/ECMS upload templates, direct ORD integration, scheduling connectors, and construction-system exports are deferred. Preserve locations, station/offset, phases, funding tags, and stable references to support them later.
+
+PennDOT requirements enter through curated, cited source imports. Statements in the supplied AI context—including item-number conventions, proprietary approval requirements, index applicability, and work-category rules—remain candidates for verification.
+
+## 2. Functional requirements and UI behavior
+
+### Quantity preparation and reconciliation
+
+- Organize work by project, discipline, pay item, and calculation/takeoff group.
+- Each quantity records its method, inputs, formula or measurement, units, location, design revision, author, and supporting evidence.
+- Support station/offset, station ranges, structures, asset identifiers, marked-up drawings, and project-wide work. Require an appropriate locator rather than stationing for every quantity.
+- Preserve imported quantities and files unchanged. Corrections create revisions linked to their originals.
+- Require an override category—Design Deviation, Field Adjustment, or Supplementary Quantity—and an explanation when changing an imported quantity.
+- Explicitly distinguish replacement quantities from supplementary quantities to prevent double counting.
+- Compare exports using stable source identifiers when available. Otherwise compare aggregates and require engineer-confirmed matching. Report unresolved matches; never claim element-level changes from aggregate-only data.
+- A new design/export revision identifies potentially affected work. Manual snapshots remain dated evidence until the engineer rechecks them.
+
+The preparation interface shows calculations and evidence together. Reviewers see the same record, its revisions, unresolved findings, and a clear before/after comparison.
+
+### Custom specification and justification pipeline
+
+**Triggers:** item creation/import, classification changes, specification edits, and proprietary-name detection.
+
+1. Scan structured classifications, configured numbering patterns, item descriptions, and specification text.
+2. A Modified or Custom classification creates a blocking documentation finding.
+3. A suspected custom-number pattern or proprietary keyword creates a blocking applicability-review finding. A detection is evidence for investigation, not proof that a particular PennDOT approval is required.
+4. Open a **Justification Builder sidebar**. Batch imports open a consolidated findings queue.
+5. Require:
+   - Why the standard item/specification is unsuitable.
+   - Proposed work and affected locations.
+   - Changes to materials, construction, measurement, and payment.
+   - Engineering/lifecycle benefit, or an explained non-applicability.
+   - Supporting references and applicable approval documentation.
+6. Populate standard specifications from approved source material. AI may draft custom specifications and justifications using those sources and engineer inputs.
+7. Show citations and missing information beside the draft. The engineer edits and submits it.
+8. An independent reviewer accepts the package. Any externally required approval must also be recorded before the finding clears.
+
+A proprietary false positive can be resolved through a reviewed explanation or applicable specification clause. The app does not fabricate a PIF/waiver requirement merely because it detects a brand name.
+
+### Allowances, inflation, and index sensitivity
+
+**Triggers:** relevant item quantities, scope attributes, pricing assumptions, or applicable rule changes.
+
+- Evaluate reviewed rules for force account, non-bid costs, contingency, escalation, and fuel/asphalt adjustments.
+- Show recommendations with their source, applicability, calculation method, necessary inputs, and follow-up obligations.
+- Provide an **Add to estimate** action that creates a draft component for engineer confirmation.
+- Represent separately:
+  - Payable contract items.
+  - Non-bid/owner costs.
+  - Allowances.
+  - Planning contingency.
+  - Index-sensitivity scenarios.
+- If an adjustment belongs in a contract provision rather than a separate pay item, create the appropriate provision/cost treatment.
+- Support fixed-dollar allowances and percentage allowances with an explicit calculation basis.
+- Default percentage allowances to a selected subtotal excluding those allowances. If a verified requirement uses the final contract total, calculate it algebraically rather than circularly.
+- Apply escalation only to selected cost components, recording the base date, estimate date, factor, and method.
+- Keep index scenarios separate from the base estimate. Show base assumptions, scenario inputs, eligible exposure, and resulting range.
+- Require sufficient inputs before showing a numerical impact. Flag overlapping escalation and index treatments for review.
+
+For an allowance rate `p` and eligible subtotal `B`:
+
+```text
+Subtotal basis:             allowance = p × B
+Total including allowance: allowance = p × B / (1 − p)
+```
+
+Multiple inclusive allowances use a combined denominator and require their summed rate to be less than one. These are application calculation capabilities; source-backed rules determine which basis applies.
+
+### Related and incidental item recommendations
+
+**Triggers:** parent-item creation/import, quantity changes, specification changes, and relationship-rule updates.
+
+Maintain a reviewed dependency matrix distinguishing:
+
+| Relationship | User action |
+|---|---|
+| Associated, separately paid work | Add the recommended item or record why it is excluded. |
+| Incidental work included in another item | Confirm coverage and identify the paying item; avoid creating a duplicate cost. |
+| Alternative or mutually exclusive item | Select the applicable alternative and record the choice. |
+| Conditional companion item | Supply the condition inputs, then include or explain exclusion. |
+
+Display a **Recommended Associated Items checklist** with the triggering item, source or engineering rationale, applicability, and cost implications.
+
+Excluding a high-priority recommendation requires a reason, such as “Paid under item X” or “Not required for this scope.” “Paid under item X” requires an actual item reference.
+
+Correlation alone does not make an item mandatory. Verified requirements create compliance findings; engineering recommendations require a documented decision. Added items remain drafts and enter the normal quantity, specification, pricing, and review workflows.
+
+### Pricing, review, and finalization
+
+- Import curated bid observations with item, unit, district, date, quantity, price, project context, and source.
+- Suggest prices from explicitly identified comparable records; the engineer selects or edits the price and records its basis.
+- Default comparison to matching item/unit and district. Broader geography, differing specifications, and escalation require visible assumptions.
+- Use a reproducible quantity-weighted median for the initial suggestion method. Display the cohort and spread; this is an application default, not a PennDOT pricing standard.
+- Missing comparable bids require an engineer-supported price rather than an invented value.
+
+Reviewer actions are tied to exact revisions. Cost-only changes reopen affected item/package reviews; measurement changes also reopen dependent quantity reviews.
+
+Finalization requires:
+
+- Accepted calculation/takeoff groups, pay items, and discipline packages.
+- Complete pricing and required specifications.
+- Resolved blocking findings and required external approval evidence.
+- Complete reconciliation and required recommendation decisions.
+- Successful evaluation against the current project revision.
+
+Finalization creates an immutable release. Later edits create a new working revision and retain the issued package.
+
+The package contains quantity/cost schedules in XLSX, editable specifications and justifications in DOCX, a PDF review summary, and a supporting-evidence manifest. These are internal deliverables, without claiming PennDOT upload-template compliance.
+
+## 3. Step-by-step logic workflow
+
+```text
+1. Configure project
+   Select district, estimate date, disciplines, reviewers,
+   and a pinned, reviewed reference/rule package.
+                         ↓
+2. Import ORD export or create manual work
+   Preserve source file → map fields → validate units and identity.
+   Unsupported/ambiguous records remain staged for correction.
+                         ↓
+3. Create quantity and pay-item revisions
+   Attach locations, calculations, evidence, and design revision.
+   Reconcile replacements, supplements, and prior snapshots.
+                         ↓
+4. Run deterministic rules against the current revision
+   ├─ Custom/modified → justification and specification builder
+   ├─ Proprietary candidate → applicability/documentation review
+   ├─ Allowance/index applicability → cost/provision recommendation
+   ├─ Parent-item relationship → associated/incidental checklist
+   └─ Missing inputs/source uncertainty → resolution finding
+                         ↓
+5. Engineer resolves preparation tasks
+   Draft documents, include/exclude recommendations,
+   confirm coverage, choose prices, and supply evidence.
+                         ↓
+6. Recalculate affected quantities and costs
+   Record formula inputs, source versions, and decisions.
+   Re-run affected rules until current evaluation is complete.
+                         ↓
+7. Independent review
+   Calculation/takeoff group → pay item → discipline package.
+   Accept, request changes, or resolve applicability with evidence.
+                         ↓
+8. Final readiness check
+   Missing review, unresolved hold, stale evaluation,
+   or missing required approval → return to the relevant task.
+                         ↓
+9. Issue immutable review package
+   Store release manifest, totals, source/rule versions,
+   documents, evidence references, and approval history.
+
+Any subsequent change:
+Create revision → identify dependencies → reopen affected reviews
+→ re-evaluate → issue a new release after acceptance.
+```
+
+Drafting and calculation remain available while holds exist. Holds block acceptance/finalization at the relevant level.
+
+## 4. Database and rule-engine structure
+
+### Architecture and interfaces
+
+Use a modular application service with PostgreSQL for structured records and versioned object storage for source files, evidence, and generated documents. Run imports, document generation, and rule evaluation as background jobs.
+
+Keep calculations, rule enforcement, and finalization deterministic. AI supplies candidate detections and sourced drafts; it cannot issue approvals, invent item numbers, or alter authoritative totals.
+
+Core interfaces:
+
+```text
+POST /projects/{id}/imports
+POST /subjects/{id}/revisions
+POST /findings/{id}/dispositions
+POST /revisions/{id}/reviews
+GET  /projects/{id}/readiness
+POST /projects/{id}/releases
+```
+
+Revision creation requires the expected current revision; conflicting edits return a conflict response. Release creation requires an idempotency key and the expected project revision fingerprint.
+
+File adapters normalize records into:
+
+```text
+source identity, source revision, optional element identity,
+item code, description, quantity, unit, discipline,
+location/phase metadata, and evidence references
+```
+
+Validate adapters against your sample exports before claiming support for their native formats.
+
+### Relational schema
+
+Use UUID keys, UTC timestamps, explicit foreign keys, decimal quantities/rates, and USD amounts. Round monetary extensions to cents before summing; quantity precision follows the reviewed item measurement policy.
+
+| Tables | Principal fields and purpose |
+|---|---|
+| `projects`, `project_memberships` | Project context, district, estimate date, pinned reference package; Engineer, Reviewer, and Rule Administrator roles. |
+| `source_documents`, `reference_packages`, `reference_package_entries` | Origin, document revision, effective dates, hash, stored file, verification status; package membership pins exact versions. |
+| `catalog_item_versions`, `specification_versions` | Item code, classification, unit, description, measurement/payment references, source citations, and specification content. |
+| `subjects`, `subject_revisions` | Stable subject identity and immutable numbered revisions. Subject kinds: quantity group, pay item, cost component, specification package, discipline package. |
+| `quantity_revisions`, `quantity_contributions` | Typed inputs, safe formula, result/unit, location, method, design reference; contributions link quantity revisions to item revisions. |
+| `pay_item_revisions` | Catalog/specification versions, classification, payable quantity, selected price, pricing basis, and phase/funding metadata. |
+| `import_batches`, `import_records`, `reconciliation_decisions` | Original file/rows, normalized values, source identities, validation/matching status; replacement/supplement decisions, categories, and reasons. |
+| `evidence_links`, `spec_package_revisions`, `external_approvals` | Evidence attached to exact revisions; template fields, drafted text, citations and review state; approval authority, reference, applicability, document, and validity. |
+| `bid_observations`, `price_selections` | Imported bid facts; selected comparables, suggestion method, chosen price, adjustments, and engineer rationale. |
+| `cost_component_revisions`, `scenario_runs` | Cost category, fixed/percentage treatment, explicit basis, formulas and inputs; index/escalation scenario assumptions and calculated results. |
+| `rule_versions`, `item_relationship_versions`, `rule_runs` | Versioned predicates/effects and citations; parent/child selectors and relationship types; evaluated input fingerprint and results. |
+| `findings`, `finding_dispositions` | Rule, triggering revision, severity, explanation, required action, status; engineer responses, evidence, and reviewer resolution. |
+| `revision_dependencies`, `review_decisions` | Producer-to-dependent revision edges; reviewer, exact revision, decision, comments, and prerequisite approval references. |
+| `estimate_releases`, `audit_events`, `event_outbox` | Immutable release manifest/totals; append-only user actions; reliably dispatched evaluation and generation events. |
+
+Important constraints:
+
+- Historical revisions, approvals, and issued releases cannot be overwritten.
+- Review acceptance applies only to the referenced revision and prerequisites.
+- Authors cannot accept their own work.
+- Units must reconcile before quantities aggregate.
+- Dependency edges cannot form cycles.
+- Findings use stable fingerprints to avoid duplicates; changed evidence supersedes old evaluations.
+- Original imports remain available after reconciliation.
+- Editing a project reference baseline produces an impact review rather than silently replacing policy.
+
+### Rule definition
+
+Store rules as validated, versioned data using an allowlisted predicate language, rather than executable scripts.
+
+```text
+RuleVersion
+  identity, version, effective dates
+  basis: regulatory | engineering | workflow
+  source document/version and section/page citations
+  verification status and administrator acceptance
+  applicability predicate
+  required input fields
+  finding severity
+  typed effects
+  resolution requirements
+  dependency selectors
+  acceptance fixtures
+```
+
+Supported effects:
+
+```text
+require_documentation
+require_applicability_review
+require_external_approval
+recommend_associated_item
+confirm_incidental_coverage
+recommend_cost_component
+recommend_contract_provision
+require_missing_inputs
+flag_quantity_anomaly
+```
+
+An item relationship also records its condition, strength, separately-paid/incidental status, suggested quantity method if supported, and exclusion requirements.
+
+Rules evaluate to **true, false, or unknown**. Unknown applicability for a suspected compliance requirement creates a hold requiring a supported reviewer determination. Recommendations with incomplete inputs request those inputs rather than inventing applicability.
+
+For example:
+
+```text
+Workflow rule: custom-item documentation
+WHEN classification is Modified or Custom
+THEN require reviewed specification and justification package.
+
+Engineering relationship: guide rail → end treatment
+WHEN the reviewed relationship condition is satisfied
+THEN request inclusion or a documented exclusion/coverage decision.
+
+Regulatory rule: externally required approval
+WHEN a verified source-backed applicability predicate is satisfied
+THEN require the specified approval evidence before finalization.
+```
+
+Record each run’s exact source package, rule versions, inputs, and results. Finalization checks that evaluation has caught up with the current project revision.
+
+## 5. Acceptance tests and explicit defaults
+
+Validate:
+
+- Standard items populate the correct pinned specification references.
+- Custom/modified items remain blocked after field completion until reviewed documentation and applicable approvals are accepted.
+- Proprietary flags support reviewed false-positive resolution; unresolved applicability/source gaps remain holds.
+- Repeated imports and evaluations do not duplicate quantities, recommendations, or findings.
+- Replacements exclude the superseded contribution; supplements add only the intended additional work.
+- Stable identifiers produce reliable deltas; aggregate-only imports do not fabricate element changes.
+- Associated-item exclusions require reasons; incidental coverage references a real paying item.
+- Fixed, subtotal-percentage, and inclusive-total allowances calculate correctly. For `B = $1,000,000` and `p = 5%`, results are `$50,000.00` and `$52,631.58`, respectively.
+- Index scenarios preserve the base estimate and reveal missing inputs or overlapping adjustments.
+- A measurement revision invalidates affected quantity/item/package approvals; a price-only revision preserves valid measurement acceptance.
+- Concurrent edits and stale rule runs prevent release creation.
+- Self-approval fails; complete independent review permits an immutable, reproducible package.
+- Generated schedules, documents, citations, totals, and evidence references agree with the issued release.
+
+Defaults are a preparing-engineer interface, independent reviewer acceptance, curated sources, sourced AI drafts, engineer-selected prices, affected-work review invalidation, and no automatic adoption of policy updates. Your upcoming examples will validate import mappings, calculation templates, and reference content within this architecture.

@@ -1,0 +1,364 @@
+﻿from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.action_chains import ActionChains
+from bs4 import BeautifulSoup
+import pandas as pd
+import time
+import re
+
+CHROMEDRIVER_PATH = r"C:\Users\matthew.lemmo\Downloads\chromedriver-win64\chromedriver.exe"
+ECMS_URL = "https://www.ecms.penndot.pa.gov/ECMS/"
+USERNAME = "mbj_matthewlemmo"
+PASSWORD = "08061Clyde2016!"
+KNOWLEDGE_BASE_FILE = r"C:\Users\matthew.lemmo\Downloads\ECMS_Prefix_Knowledge_Base.csv"
+OUTPUT_FILE = r"C:\Users\matthew.lemmo\Downloads\ECMS_0201_Test.csv"
+PRICE_HISTORY_FILE = r"C:\Users\matthew.lemmo\Downloads\ECMS_0201_Price_History.csv"
+
+options = webdriver.ChromeOptions()
+service = Service(CHROMEDRIVER_PATH)
+driver = webdriver.Chrome(service=service, options=options)
+
+def clean_text(text):
+    """Clean and normalize text"""
+    if not text:
+        return ''
+    text = re.sub(r'\s+', ' ', text).strip()
+    return text
+
+def is_valid_item_code(code, prefix):
+    """Check if code is a valid item code (XXXX-YYYY format)"""
+    pattern = rf'^{re.escape(prefix)}-\d{{4}}$'
+    return bool(re.match(pattern, code))
+
+def is_garbage_row(row_text):
+    """Check if row contains navigation/garbage text"""
+    garbage_keywords = [
+        'Master Items', 'Records', 'Page', 'Records Per Page',
+        'Available', 'Filter', 'Search', 'Item Desc', 'Item Prefix',
+        'Description', 'Status', 'Use From', 'Use To', 'UOM'
+    ]
+    
+    for keyword in garbage_keywords:
+        if keyword in row_text and len(row_text) < 100:
+            return True
+    
+    return False
+
+def extract_price_history_for_item(item_code, prefix):
+    """Extract price history data for a specific item"""
+    print(f"    Extracting price history for {item_code}...", end="")
+    
+    price_history = []
+    try:
+        # Click into the item to get to its price history
+        # Look for the item code link
+        try:
+            item_link = driver.find_element(By.LINK_TEXT, item_code)
+            item_link.click()
+            time.sleep(4)
+        except:
+            print(" ⚠️ Could not click item link")
+            return []
+        
+        soup = BeautifulSoup(driver.page_source, 'html.parser')
+        
+        # Look for price history table
+        tables = soup.find_all('table')
+        found_history = False
+        
+        for table in tables:
+            rows = table.find_all('tr')
+            if len(rows) < 2:
+                continue
+            
+            # Check if this table has price data
+            header_text = ' '.join([cell.text for cell in rows[0].find_all('td')])
+            
+            if any(keyword in header_text for keyword in ['Price', 'Bid', 'Cost', 'Date', 'Entry']):
+                found_history = True
+                
+                # Parse data rows
+                for row in rows[1:]:
+                    cells = row.find_all('td')
+                    if len(cells) < 2:
+                        continue
+                    
+                    row_text = clean_text(row.get_text())
+                    
+                    # Skip garbage rows
+                    if is_garbage_row(row_text) or not row_text:
+                        continue
+                    
+                    # Extract fields from cells
+                    entry_date = ''
+                    price = ''
+                    contractor = ''
+                    district = ''
+                    
+                    cell_texts = [clean_text(c.text) for c in cells]
+                    
+                    # Try to extract date (first column usually)
+                    date_match = re.search(r'\d{1,2}/\d{1,2}/\d{4}', cell_texts[0] if cell_texts else '')
+                    if date_match:
+                        entry_date = date_match.group()
+                    
+                    # Try to extract price (look for numeric values with $ or decimals)
+                    for cell_text in cell_texts[1:3]:  # Usually in 2nd or 3rd column
+                        price_match = re.search(r'\$?([\d,]+\.?\d*)', cell_text)
+                        if price_match:
+                            price = price_match.group(1).replace(',', '')
+                            break
+                    
+                    # Contractor/District are usually in later columns
+                    if len(cell_texts) > 3:
+                        contractor = cell_texts[3]
+                    if len(cell_texts) > 4:
+                        district = cell_texts[4]
+                    
+                    # Only add if we have at least date or price
+                    if entry_date or price:
+                        price_history.append({
+                            'Item_Code': item_code,
+                            'Entry_Date': entry_date,
+                            'Price': price,
+                            'Contractor': contractor,
+                            'District': district
+                        })
+        
+        if found_history:
+            print(f" ✓ {len(price_history)} entries")
+        else:
+            print(f" ⚠️ No price history found")
+        
+        # Go back to search results
+        driver.back()
+        time.sleep(3)
+        
+        return price_history
+    
+    except Exception as e:
+        print(f" ⚠️ {str(e)[:30]}")
+        return []
+
+def handle_alert():
+    try:
+        alert = WebDriverWait(driver, 2).until(EC.alert_is_present())
+        alert.accept()
+        time.sleep(1)
+    except:
+        pass
+
+try:
+    print("="*80)
+    print("ECMS PREFIX 0201 TEST - WITH PRICE HISTORY")
+    print("="*80)
+    
+    print("\n[1] LOGGING IN...")
+    driver.get(ECMS_URL)
+    time.sleep(2)
+    driver.find_element(By.NAME, "userid").send_keys(USERNAME)
+    driver.find_element(By.NAME, "password").send_keys(PASSWORD)
+    driver.find_element(By.NAME, "login").click()
+    time.sleep(3)
+    handle_alert()
+    print("  ✓ Logged in")
+    
+    print("\n[2] NAVIGATING TO MASTER ITEMS...")
+    cp_tab = driver.find_element(By.LINK_TEXT, "Construction Projects")
+    cp_tab.click()
+    time.sleep(2)
+    
+    resources = driver.find_element(By.XPATH, "//a[contains(text(), 'Resources')]")
+    ActionChains(driver).move_to_element(resources).perform()
+    time.sleep(2)
+    
+    master_items = driver.find_element(By.LINK_TEXT, "Master Items")
+    master_items.click()
+    time.sleep(4)
+    print("  ✓ Master Items loaded")
+    
+    print("\n[3] OPENING ADVANCED SEARCH...")
+    advanced_link = driver.find_element(By.LINK_TEXT, "Advanced Search")
+    advanced_link.click()
+    time.sleep(3)
+    
+    print("\n[4] OPENING PREFIX LOOKUP...")
+    lookup_btn = driver.find_element(By.XPATH, "//img[@alt='Find Item Prefix']")
+    lookup_btn.click()
+    time.sleep(4)
+    
+    print("\n[5] SELECTING PREFIX 0201...")
+    test_prefix = '0201'
+    soup = BeautifulSoup(driver.page_source, 'html.parser')
+    all_tds = soup.find_all('td')
+    
+    row_num = None
+    for i, td in enumerate(all_tds):
+        if td.text.strip() == test_prefix:
+            for j in range(i-1, max(0, i-5), -1):
+                button = all_tds[j].find('a', href=lambda x: x and 'addReturn' in x)
+                if button:
+                    href = button.get('href', '')
+                    if 'rowNum=' in href:
+                        row_num = href.split('rowNum=')[-1]
+                        break
+            break
+    
+    if row_num:
+        xpath = f"//a[contains(@href, 'rowNum={row_num}')]"
+        button_element = driver.find_element(By.XPATH, xpath)
+        button_element.click()
+        time.sleep(5)
+        print(f"  ✓ Selected prefix {test_prefix}")
+    
+    print("\n[6] SEARCHING...")
+    search_btn = driver.find_element(By.ID, "buttonBar2_Link")
+    search_btn.click()
+    time.sleep(5)
+    
+    print("\n[7] EXTRACTING ITEMS (CLEANED)...")
+    soup = BeautifulSoup(driver.page_source, 'html.parser')
+    all_tables = soup.find_all('table')
+    
+    items_data = []
+    price_history_data = []
+    
+    for table in all_tables:
+        rows = table.find_all('tr')
+        if len(rows) < 2:
+            continue
+        
+        has_items = False
+        for row in rows:
+            row_text = row.get_text()
+            if f'{test_prefix}-' in row_text and not is_garbage_row(row_text):
+                has_items = True
+                break
+        
+        if has_items:
+            print(f"  Found items table with {len(rows)} rows\n")
+            
+            for row in rows:
+                cells = row.find_all('td')
+                if len(cells) < 2:
+                    continue
+                
+                row_text = row.get_text()
+                
+                # SKIP garbage rows
+                if is_garbage_row(row_text):
+                    continue
+                
+                # Look for valid item codes only
+                item_code = ''
+                item_code_idx = -1
+                
+                for c_idx, cell in enumerate(cells):
+                    cell_text = clean_text(cell.text)
+                    # Extract first word (should be item code)
+                    first_word = cell_text.split()[0] if cell_text else ''
+                    
+                    if is_valid_item_code(first_word, test_prefix):
+                        item_code = first_word
+                        item_code_idx = c_idx
+                        break
+                
+                if not item_code:
+                    continue
+                
+                description = ''
+                uom = ''
+                status = ''
+                use_from = ''
+                use_to = ''
+                
+                # Extract other fields
+                if item_code_idx >= 0:
+                    for offset in range(1, min(5, len(cells) - item_code_idx)):
+                        cell_text = clean_text(cells[item_code_idx + offset].text)
+                        if cell_text and not description:
+                            if cell_text not in ['Active', 'Inactive'] and '/' not in cell_text:
+                                description = cell_text[:100]
+                                break
+                    
+                    for offset in range(1, len(cells) - item_code_idx):
+                        cell_text = clean_text(cells[item_code_idx + offset].text)
+                        if any(keyword in cell_text for keyword in ['Sum', 'Each', 'Ton', 'Day', 'Hour', 'Foot', 'Pound', 'Gallon', 'CY']):
+                            uom = cell_text
+                            break
+                    
+                    for offset in range(1, len(cells) - item_code_idx):
+                        cell_text = clean_text(cells[item_code_idx + offset].text)
+                        if cell_text in ['Active', 'Inactive']:
+                            status = cell_text
+                            break
+                    
+                    date_pattern = r'\d{2}/\d{2}/\d{4}'
+                    date_count = 0
+                    for offset in range(1, len(cells) - item_code_idx):
+                        cell_text = clean_text(cells[item_code_idx + offset].text)
+                        dates = re.findall(date_pattern, cell_text)
+                        for date in dates:
+                            if date_count == 0:
+                                use_from = date
+                                date_count += 1
+                            elif date_count == 1:
+                                use_to = date
+                                date_count += 1
+                
+                items_data.append({
+                    'Prefix': test_prefix,
+                    'Item_Code': item_code,
+                    'Item_Description': description,
+                    'UOM': uom,
+                    'Status': status,
+                    'Use_From': use_from,
+                    'Use_To': use_to
+                })
+                
+                print(f"  ✓ {item_code} - {description[:50]}")
+            break
+    
+    # Save items
+    if items_data:
+        df = pd.DataFrame(items_data)
+        df.to_csv(OUTPUT_FILE, index=False)
+        print(f"\n✓ Saved {len(items_data)} items to {OUTPUT_FILE}")
+    
+    # Extract price history for each item
+    print(f"\n{'='*80}")
+    print(f"EXTRACTING PRICE HISTORY FOR EACH ITEM")
+    print(f"{'='*80}\n")
+    
+    for item in items_data:
+        history = extract_price_history_for_item(item['Item_Code'], test_prefix)
+        price_history_data.extend(history)
+    
+    # Save price history
+    if price_history_data:
+        df_history = pd.DataFrame(price_history_data)
+        df_history.to_csv(PRICE_HISTORY_FILE, index=False)
+        print(f"\n{'='*80}")
+        print(f"✅ PRICE HISTORY COMPLETE")
+        print(f"{'='*80}")
+        print(f"Total price history entries: {len(df_history)}")
+        print(f"Saved to: {PRICE_HISTORY_FILE}\n")
+        print("Price History Data:")
+        print(df_history.to_string())
+    else:
+        print("\n⚠️ No price history data extracted")
+    
+    print(f"\n{'='*80}")
+    print(f"✅ ITEMS EXTRACTED")
+    print(f"{'='*80}")
+    print(f"Total items: {len(items_data)}")
+    print(f"Saved to: {OUTPUT_FILE}\n")
+    print("Items Data:")
+    print(df.to_string() if items_data else "No data")
+
+finally:
+    input("\nPress Enter to close...")
+    driver.quit()
