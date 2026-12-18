@@ -1,0 +1,583 @@
+Prefix,Description
+0201,Clearing and Grubbing
+0202,Total Demolition or Partial Demolition of Buildings and Structures
+0203,"Class 1, 1A, and 1B Excavation"
+0204,"Class 2, 3, and 4 Excavation"
+0205,Borrow Excavation
+0206,Embankment
+0207,Blasting For Rock Cut Slope Excavation
+0208,Special Rolling
+0212,Geotextiles
+0213,Temporary Project Air Pollution Control
+0214,Sealed Spring/Well
+0219,Geofoam Lightweight Fill
+0220,Flowable Backfill
+0221,Geogrids
+0222,Geocell Load Distribution Mat
+0223,Geosynthetic Reinforced Soil Slope (GRS)
+0224,Geosynthetic Stabilized Bridge Approach (GSBA)
+0301,Plain Cement Concrete Base Course
+0302,Lean Cement Concrete Base Course
+0303,Cement Treated Permeable Base Course
+0305,Bituminous Concrete Base Course (Standard & Heavy Duty)
+0309,"Superpave Asphalt Mixture Design, Standard Construction, HMA Base Course"
+0310,Crushed Aggregate Base Course
+0311,"Superpave Asphalt Mixture Design, Standard Construction, WMA Base Course"
+0312,"Crushed Aggregate Base Course, Type DG"
+0313,"Superpave Asphalt Mixture Design, Standard Construction, Base Course"
+0314,"Superpave Asphalt Mixture Design, Standard Construction, Asphalt Rich Base Course"
+0316,Flexible Base Replacement
+0320,Aggregate-Bituminous Base Course
+0321,Aggregate-Cement Base Course
+0322,Aggregate-Lime-Pozzolan Base Course
+0323,Roller Compacted Concrete Base Course
+0341,"Cold Recycled Bituminous Base Course, Cold-in-Place"
+0342,"Cold Recycled Bituminous Base Course, Central Plant Mix"
+0344,Full Depth Reclamation
+0350,Subbase
+0360,Asphalt Treated Permeable Base Course
+0404,Evaluation of Bituminous Pavement Ride Quality and Payment of Incentive
+0405,Evaluation of Bituminous Pavement Longitudinal Joint Density and Payment of Incentive/Disincentive
+0409,"Superpave Mixture Design, Standard and RPS Construction of Plant-Mixed HMA Courses"
+0410,"Superpave Mixture Design, Standard and RPS Construction of Plant-Mixed Fine-Graded Courses"
+0411,"Superpave Mixture Design, Standard and RPS Construction of Plant-Mixed WMA Courses"
+0412,"Superpave Mixture Design, Construction of Plant-Mixed HMA/WMA 6.3mm Thin Asphalt"
+0413,"Superpave Mixture Design, Standard and RPS Construction of Plant-Mixed Asphalt Courses With Percent Within Limits and LTS Testing (PWL-LTS)"
+0419,"Stone Matrix Asphalt Mixture Design, RPS Construction of Plant-Mixed HMA Wearing Courses"
+0420,Pervious Bituminous Pavement System
+0421,"Bituminous Binder Course ID-2 (Standard & Heavy Duty), ID-2, RPS (Standard & Heavy Duty)"
+0422,Bituminous Wearing Course FJ-1 & FJ-1C
+0423,Bituminous Wearing Course FJ-4
+0424,"Bituminous Wearing Course ID-3 (Standard & Heavy Duty), ID-3, RPS (Standard & Heavy Duty)"
+0430,Bituminous Wearing Course FB-2
+0431,Bituminous Binder Course FB-2
+0432,"Bituminous Paving Course, FB Modified"
+0433,"Bituminous Paving Course, FB Modified, Recycled"
+0434,"Bituminous Wearing Course, FB-3, Modified"
+0439,Bituminous Wearing Course FB-1
+0440,Bituminous Binder Course FB-1
+0441,Bituminous Binder Course CP-2
+0450,Manual Bituminous Patching
+0460,Bituminous Tack Coat
+0461,Bituminous Prime Coat
+0466,Asphalt Paving Fabric
+0467,Heavy Duty Membranes
+0469,Asphalt Joint and Crack Sealing
+0470,Bituminous Seal Coat
+0471,Bituminous Seal Coat Using Precoated Aggregate
+0472,Bituminous Fog Seal For Bituminous Seal Coats
+0473,Bituminous Seal Coat Using Aggregate From RAP
+0480,Bituminous Surface Treatment
+0481,Bituminous Surface Treatment using Precoated Aggregate
+0482,Slurry Seal
+0483,Polymer-Modified Emulisified Asphalt Paving System (Micro Surfacing)
+0489,Ultra-Thin Bonded Wearing Surface
+0490,Removal of Existing Surface Course
+0491,Milling of Bituminous Pavement Surface
+0492,Profile Milling of Bituminous Pavement Surfaces
+0496,"Asphalt Concrete Pavement, 60-Month Warranty"
+0501,Reinforced or Plain Cement Concrete Pavements
+0502,Roller Compacted Concrete Pavement
+0503,Protective Coating for Cement Concrete Pavement
+0504,Pavement Relief Joint
+0505,Bridge Approach Slabs
+0506,"Reinforced or Plain Cement Contrete Pavements, RPS"
+0507,Evaluation of Concrete Pavement Ride Quality and Payment of Incentive
+0509,Next Generation Concrete Surface
+0510,Longitudinal Grooving of Existing Concrete Pavement
+0511,Pressure Relief Joint
+0512,Longitudinal Joint Cleaning and Sealing
+0513,Joint Rehabilitation
+0514,Diamond Grinding of Concrete Pavement
+0515,Sawing and Sealing of Bituminous Overlays
+0516,Concrete Pavement Patching
+0517,Transverse Grooving of Concrete Pavement for Retexturing
+0518,Continuously Reinforced Concrete Pavement Patching
+0519,Full Depth Longitudinal Concrete Joint Repair
+0520,Pervious Concrete Pavement System
+0521,Transverse Joint Cleaning and Sealing
+0523,Ultra-Thin Portland Cement Concrete Overlay
+0524,Thin Bonded Portland Cement Concrete Overlay
+0525,Concrete Pavement Spall Repair
+0526,Rubblizing of Concrete Pavements
+0527,Dowel Retrofit
+0528,Concrete Pavement Cross-Stitching
+0529,Full Depth Precast/Prestressed Concrete Pavement Slabs
+0530,Long-Life Concrete Pavement (LLCP)
+0540,Bonded Concrete Overlay of Asphalt-Surfaced Pavement
+0541,Thin Bonded Concrete Overlay of Asphalt-Surfaced Pavement
+0545,Bonded Concrete Overlay of Concrete-Surfaced Pavements
+0548,Unbonded Concrete Overlay of Concrete-Surfaced Pavements
+0590,Crack Cleaning and Sealing
+0591,Milling of Cement Concrete Pavement Surface
+0601,Pipe - Thermoplastic/Corrugated/Spiral Rib/Aluminum/Reinforced Concrete/Galvanized/Type I
+0602,Pipe Arch - Spiral Rib/Aluminum/Corrugated/Galvanized/Steel/Type II
+0603,Metal Plate Culverts
+0604,Pipe - Perforated/Thermoplastic/Spiral Rib/Corrogated/Aluminum/Reinforced
+0605,"Endwalls, Inlets, Manholes, and Spring Boxes"
+0606,Grade Adjustment of Existing Miscellaneous Structures
+0607,Rebuilt Miscellaneous Structures
+0608,Mobilization
+0609,Inspector's Field Office and Inspection Facilities
+0610,Pipe Underdrain and Pavement Base Drain
+0612,Subgrade Drains
+0613,Stone Backfill for Miscellaneous Drainage
+0615,Subsurface Drain Outlets
+0616,End Sections and Slope Pipe Fittings
+0617,Slotted Drains
+0618,Concrete Collar for Pipe Extension
+0619,Impact Attenuating Devices
+0620,Guide Rail
+0621,Metal Median Barrier
+0623,Concrete Median Barrier
+0624,Right-Of-Way Fence
+0625,Cribbing
+0626,Gabions
+0627,Temporary Barrier
+0628,Reset Temporary Barrier
+0629,High-Tension Cable Barrier System
+0630,Plain Cement Concrete Curb
+0633,Plain Concrete Mountable Curb
+0634,"Granite Curb, Types A, AH, AV, B, and C"
+0636,Bituminous Concrete Curb
+0640,Plain Cement Concrete Gutter
+0641,Plain Cement Concrete Curb Gutter
+0643,"Temporary Concrete Barrier, Structure Mounted"
+0644,"Temporary Concrete Barrier, Structure Mounted, Reset"
+0651,"Paved Shoulders, Type 1, Type 1-F, Type 1-I, Type 1-S, and Type 1-SP"
+0653,"Paved Shoulders, Type 3"
+0654,"Paved Shoulders, Type 4"
+0656,"Paved Shoulders, Type 6, Type 6-F, Type 6-I, Type 6-S, and Type 6-SP"
+0657,"Paved Shoulders, Type 7"
+0658,Concrete Shoulders
+0659,High Friction Surface Treatment (HFST)
+0660,Shoulder Rumble Strips
+0664,Modular Architectural Block System
+0665,Masonry Repointing
+0667,Cement Concrete Paving for Stream Beds
+0668,Plain or Mortared Rubble aPaving for Stream Beds
+0670,Cement Concrete or Mortared Stone Spillways
+0673,"Precast Cement Concrete Block Slope Wall, Cast-in-Place Cement Concrete Slab Slope Wall"
+0674,Stone Slope Walls
+0675,Random Slope Walls
+0676,Cement Concrete Sidewalks
+0677,Selected Material Surfacing
+0678,Permanent Barricade
+0679,Slab Stabilization
+0680,Waterproofing
+0681,Slabjacking
+0686,Construction Surveying
+0688,Microcomputer System
+0689,Construction Scheduling
+0690,Partnering
+0692,Shoulder Relief Joint
+0695,Detectable Warning Surface
+0696,Temporary Impact Attenuating Devices
+0697,Reset Temporary Impact Attenuating Devices
+0698,Post Installed Concrete Anchors
+0703,Aggregate
+0802,Topsoil Furnished and Placed
+0803,Placing Stockpiled Topsoil or Topsoil Mixture
+0804,Seeding and Soil Supplements
+0805,Mulching
+0806,Rolled Erosion Control Products
+0807,"Tree Walls, Type A, B and C"
+0808,"Plants, Planting and Transplanting"
+0809,Sodding
+0810,Selective Tree Removal and Trimming
+0811,Temporary Protective Fence for Existing Plant Material
+0820,Roadside Fence
+0845,Unforeseen Water Pollution Control
+0849,Rock Construction Entrance
+0850,Rock Lining
+0851,Outlet Protection: Rock
+0852,Paved Energy Dissipator
+0853,Rock Basin
+0854,Temporary Slope Pipe
+0855,Pumped Water Filter Bag
+0856,Rock Barrier
+0857,Concrete Block Revetment Systems
+0858,Geocell Confinement System
+0859,Sedimentation Pond
+0860,Storm Inlet Protection
+0861,Cleaning Sedimentation Structures
+0862,Standboxes
+0864,Diversion Ditch
+0865,Silt Barrier Fence
+0866,Heavy Duty Silt Barrier Fence
+0867,Compost Filter Sock
+0868,Compost Blanket and Compost Filter Berm
+0870,Sediment Trap-Embankment
+0871,Sediment Trap-Riser
+0872,Sediment Basin
+0873,Temporary Baffle Wall
+0874,Temporary Riser Pipe Assembly
+0875,Concrete Outlet Structure
+0901,Maintenance and Protection of Traffic during Construction
+0903,Temporary Bridge and Approaches
+0910,Highway Lighting
+0920,Sign Lighting
+0930,"Post Mounted Signs, Type A"
+0931,"Post Mounted Signs, Type B"
+0932,"Post Mounted Signs, Type C"
+0933,"Post Mounted Signs, Type D"
+0934,"Post Mounted Signs, Type E"
+0935,"Post Mounted Signs, Type F"
+0936,Structure Mounted Signs
+0937,Delineation Devices
+0938,Distance Markers
+0939,"Post Mounted Signs, Type M"
+0940,"Reset Post Mounted Signs, Type A"
+0941,"Reset Post Mounted Signs, Type B"
+0942,"Reset Post Mounted Signs, Type C"
+0943,"Reset Post Mounted Signs, Type D"
+0944,"Reset Post Mounted Signs, Type E"
+0945,"Reset Post Mounted Signs, Type F"
+0946,"Delineator Bracket, Type F"
+0948,Steel Sign Structure
+0950,Traffic Signals - General
+0951,Traffic Signal Supports
+0952,Controller Assembly
+0953,Traffic Signal Systems
+0954,Electrical Distribution
+0955,Signal Heads
+0956,Detectors
+0957,Traffic Signal Communications
+0958,Temporary Traffic Control Signals
+0960,Hot Thermoplastic Pavement Markings
+0961,Cold Plastic Pavement Markings or Legends
+0962,Waterborne Pavement Markings
+0963,Pavement Marking Removal
+0964,Epoxy Pavement Markings
+0965,Preformed Thermoplastic Pavement Markings
+0966,Snowplowable Raised Pavement Markers
+0970,"Remove Post Mounted Signs, Type A"
+0971,"Remove Post Mounted Signs, Type B"
+0972,"Remove Post Mounted Signs, Type C"
+0973,"Remove Post Mounted Signs, Type D"
+0974,"Remove Post Mounted Signs, Type E"
+0975,"Remove Post Mounted Signs, Type F"
+0976,Remove Structure Mounted Signs
+1001,Cement Concrete Structures
+1002,Reinforcement Bars
+1003,Dowel Holes
+1005,Piles
+1006,Drilled Caissons
+1007,Micropiles
+1008,Preformed Neoprene Compression Joint Seal for Bridges
+1011,Open Steel Beam Bridge Flooring
+1012,Pedestrian Railing
+1013,Aluminum Bridge Railing
+1014,Steel Bridge Railing
+1015,Protective Barrier
+1016,Protective Fence
+1017,Pressure Mortar Pointing and Surfacing
+1018,Removal of Existing Bridges and Culverts
+1019,Protective Coating for Reinforced Concrete Surfaces
+1020,Tooth Expansion Dam with Drain Trough
+1021,Armored Preformed Neoprene Compression Dam
+1022,Steel Bridge Hand Rail
+1023,Aluminum Bridge Hand Railing
+1025,Modification of Existing Barrier
+1026,Neoprene Strip Seal Dam
+1039,"Concrete Bridge Deck Surface Preparation, Hydrodemolition"
+1040,Concrete Bridge Deck Repair
+1041,Scarification
+1042,Latex Modified Mortar or Concrete Wearing Surface
+1043,Shotcrete
+1044,Aesthetic Coatings for Concrete Surfaces
+1045,Protective Coatings for Concrete Surfaces
+1046,Epoxy Overlay
+1047,Polyester Polymer Concrete (PPC) Overlay
+1050,Steel Bridge Superstructure
+1051,Downspouting
+1056,Fabricated Structural Steel
+1070,Painting Existing Structural Steel
+1071,Spot/Zone Maintenance Painting of Existing Structural Steel
+1072,"Coatings Waste Management, Containment, Environmental Protection, and Safety"
+1080,Prestressed Concrete Bridge Superstructures
+1085,Precast Reinforced Concrete Box Culvert
+1086,Sound Barriers
+1087,PA 3-Rail Bridge Barrier
+1088,PA Type 10M Bridge Barrier
+1089,PA Bridge Barrier
+1090,Bridge Preservation and Rehabilitation
+1091,Epoxy Injection Crack Seal
+1201,ITS Devices-General
+1202,ATMS ITS Device Integration
+1204,ITS Communications
+1206,"Maintenance, ITS Devices-General"
+1210,Closed Circuit Television Camera
+1211,Portable Closed Circuit Television Camera
+1216,"Maintenance, Closed Circuit Television (CCTV) Camera"
+1217,"Maintenance, Portable Closed Circuit Television (PCCTV) Camera"
+1220,Highway Advisory Radio Subsystem
+1226,"Maintenance, Highway Advisory Radio (HAR) Subsystem"
+1230,Dynamic Message Signs
+1231,Portable Dynamic Message Signs
+1236,"Maintenance, Dynamic Message Signs (DMS)"
+1237,"Maintenance, Portable Dynamic Message Sign (PDMS)"
+1240,Vehicle Detector Subsystem
+1246,"Maintenance, Vehicle Detector Subsystem"
+1999,Trainees
+2201,Clearing and Grubbing
+2202,Total Demolition or Partial Demolition of Buildings and Other Structures
+2203,"Class 1, 1A and 1B Excavation"
+2204,"Class 2, 3 and 4 Excavation"
+2205,Borrow Excavation
+2206,Embankment
+2208,Special Rolling
+2212,Geotextiles
+2213,Temporary Project Air Pollution Control
+2214,Sealed Spring/Well
+2220,Flowable Backfill
+2301,Plain Cement Concrete Base Course
+2302,Lean Cement Concrete Base Course
+2303,Cement Treated Permable Base Course
+2305,Bituminous Concrete Base Course (Standard & Heavy Duty)
+2309,"Superpave Asphalt Mixture Design, Standard Construction, HMA Base Course"
+2310,Crushed Aggregate Base Course
+2312,"Crushed Aggregate Base Course, Type DG"
+2316,Flexible Base Replacement
+2320,Aggregate-Bituminous Base Course
+2321,Aggregate-Cement Base Course
+2322,Aggregate-Lime-Pozzolan Base Course
+2341,"Cold Recycled Bituminous Base Course, Cold-in-Place"
+2342,"Cold Recycled Bituminous Base Course, Central Plant Mix"
+2350,Subbase
+2360,Asphalt Treated Permable Base Course
+2401,"Conventional Mixture Design, Standard and RPS Construction of Plant-Mixed HMA Courses"
+2404,Evaluation of Bituminous Pavement Ride Quality and Payment of Incentive
+2405,Evaluation of Bituminous Pavement Longitudinal Joint Density and Payment of Incentive/Disincentive
+2409,"Superpave Mixture Design, Standard and RPS Construction of Plant-Mixed HMA Courses"
+2410,"Superpave Mixture Design, Standard and RPS Construction of Plant-Mixed Fine-Graded Courses"
+2420,"Bituminous Wearing Course ID-2 (Standard and Heavy Duty), ID-2, RPS (Standard & Heavy Duty)"
+2421,"Bituminous Binder Course ID-2 (Standard & Heavy Duty), ID-2, RPS (Standard & Heavy Duty)"
+2422,Bituminous Wearing Course FJ-1 & FJ-1C
+2423,Bituminous Wearing Course FJ-4
+2424,"Bituminous Wearing Course ID-3 (Standard & Heavy Duty), ID-3, RPS (Standard & Heavy Duty)"
+2430,Bituminous Wearing Course FB-2
+2431,Bituminous Binder Course FB-2
+2432,"Bituminous Paving Course, FB Modified"
+2433,"Bituminous Paving Course, FB Modified, Recycled"
+2439,Bituminous Wearing Course FB-1
+2440,Bituminous Binder Course FB-1
+2441,Bituminous Binder Course CP-2
+2450,Bituminous Binder Course DP-1
+2460,Bituminous Tack Coat
+2461,Bituminous Prime Coat
+2467,Heavy Duty Membranes
+2468,Fiberized Asphalt Membrane
+2469,Polymer Modified Asphalt Joint and Crack Sealing
+2470,Bituminous Seal Coat
+2471,Bituminous Seal Coat Usint Precoated Aggregate
+2472,Open Graded Asphalt Friction Course
+2480,Bituminous Surface Treatment
+2481,Bituminous Surface Treatment using Precoated Aggregate
+2482,Slurry Seal
+2483,Polymer-Modified Emulisified Asphalt Paving System (Micro Surfacing)
+2490,Removal of Existing Surface Course
+2491,Milling of Bituminous Pavement Surface
+2492,Profile Milling of Bituminous Pavement Surfaces
+2501,Reinforced or Plain Cement Concrete Pavements
+2502,Continuously Reinforced Concrete Pavements
+2503,Protective Coating for Cement Concrete Pavement
+2504,Pavement Relief Joint
+2505,Bridge Approach Slabs
+2506,"Reinforced or Plain Cement Concrete Pavements, RPS"
+2507,Evaluation Concrete Pavement Ride Quality and Payment of Incentive
+2510,Longitudinal Grooving of Existing Concrete Pavement
+2511,Pressure Relief Joint
+2512,Longitudinal Joint Cleaning and Sealing
+2513,Joint Rehabilitation
+2514,Diamond Grinding of Concrete Pavement
+2515,Sawing and Sealing of Bituminous Overlays
+2516,Concrete Pavement Patching
+2517,Transverse Grooving of Concrete Pavement for Retexturing
+2518,Continuously Reinforced Concrete Pavement Patching
+2521,Transverse Joint Cleaning and Sealing
+2523,Ultra-Thin Portland Cement Concrete Overlay
+2524,Thin Bonded Portland Cement Concrete Overlay
+2525,Concrete Pavement Spall Repair
+2526,Rubblizing of Concrete Pavements
+2527,Dowel Retrofit
+2590,Crack Cleaning and Sealing
+2591,Milling of Cement Concrete Pavement Surface
+2601,Pipe - Thermoplastic/Corrugated/Spiral Rib/Aluminum/Reinforced Concrete/Galvanized/Type 1
+2602,Pipe Arch - Spiral Rib/Aluminum/Corrugated/Galvanized/Steel/Type II
+2603,Metal Plate Culverts
+2604,Pipe - Perforated/Thermoplastic/Spiral Rib/Corrugated/Aluminum/Reinforced
+2605,"Endwalls, Inlets, Manholes and Spring Boxes"
+2606,Grade Adjustment of Existing Miscellaneous Structures
+2607,Rebuilt Miscellaneous Structures
+2608,Mobilization
+2609,Inspector's Field Office and Inspection Facilities
+2610,Pipe Underdrain and Pavement Base Drain
+2612,Subgrade Drains
+2613,Stone Backfill for Miscellaneous Drainage
+2615,Subsurface Drain Outlets
+2616,End Sections and Slope Pipe Fittings
+2617,Slotted Drains
+2618,Concrete Collar for Pipe Extension
+2619,Impact Attenuating Devices
+2620,Guiderail
+2621,Metal Median Barrier
+2622,Concrete Glare Screen
+2623,Concrete Median Barrier
+2624,Right-Of-Way fence
+2626,Gabions
+2627,Temporary Concrete Barrier
+2628,Reset Temporary Concrete Barrier
+2629,Concrete Traffic Separator
+2630,Plain Cement Concrete Curb
+2633,Plain Concrete Mountable Curb
+2636,Bituminous Concrete Curb
+2640,Plain Cement Concrete Gutter
+2641,Plan Cement Concrete Curb Gutter
+2643,"Temporary Concrete Barrier, Structure Mounted"
+2644,"Temporary Concrete Barrier, Structure Mounted, Reset"
+2651,"Paved Shoulders, Type 1, 1-F, 1-I, Type 1-S, and Type 1-SP"
+2653,"Paved Shoulders, Type 3"
+2654,"Paved Shoulders, Type 4"
+2656,"Paved Shoulders, Type 6, Type 6-F, Type 6-I, Type 6-S, and Type 6-SP"
+2657,"Paved Shoulders, Type 7"
+2658,Concrete Shoulders
+2659,Stabilized Shoulders
+2660,Shoulder Rumble Strips
+2664,Modular Architectural Block System
+2667,Cement Concrete Paving for Stream Beds
+2668,Plain or Mortared Rubble Paving for Stream Beds
+2670,Cement Concrete or Mortared Stone Spillways
+2673,"Precast Cement Concrete Block Slope Wall, Cast-in-Place Cement Concrete Slab Slope Wall"
+2674,Stone Slope Walls
+2675,Random Slope Walls
+2676,Cement Concrete Sidewalks
+2677,Selected Material Surfacing
+2678,Permanent Barricades
+2679,Slab Stabilization
+2680,Waterproofing
+2681,Slabjacking
+2686,Construction Surveying
+2688,Microcomputer and Battery Backup Systems
+2689,Construction Scheduling
+2692,Shoulder Relief Joint
+2695,Detectable Warning Surface
+2696,Temporary Impact Attenuating Devices
+2697,Reset Temporary Impact Attenuating Devices
+2703,Aggregate
+2802,Topsoil Furnished and Placed
+2803,Placing Stockpiled Topsoil or Topsoil Mixture
+2804,Seeding and Soil Supplements
+2805,Mulching
+2806,Water Course and Slope Erosion Protection
+2807,"Tree Walls, Type A, B and C"
+2808,"Plants, Planting and Transplanting"
+2809,Sodding
+2810,Selective Tree Removal and Trimming
+2811,Temporary Protective Fence for Existing Plant Material
+2820,Roadside Fence
+2845,Unforeseen Water Pollution Control
+2849,Rock Construction Entrance
+2850,Rock Lining
+2851,Rock Energy Dissipator
+2852,Paved Energy Dissipator
+2853,Rock Basin
+2854,Temporary Slope Pipe Drain
+2855,Dewatering Basin
+2856,Rock Barrier
+2857,Concrete Block Revetment Systems
+2858,Geocell Confinement System
+2859,Sedimentation Pond
+2860,Storm Inlet Protection
+2861,Cleaning Sedimentation Structures
+2862,Standboxes
+2864,Diversion Ditch
+2865,Silt Barrier Fence
+2866,Heavy Duty Silt Barrier Fence
+2867,Compost Filter Sock
+2868,Compost Blanket and Compost Filter Berm
+2870,Sediment Trap-Embankment
+2871,Sediment Trap-Riser
+2872,Sediment Basin
+2873,Temporary Baffle Wall
+2874,Temporary Riser Pipe Assembly
+2875,Concrete Outlet Structure
+2901,Maintenance and Protection of Traffic during Construction
+2903,Temporary Bridge and Approaches
+2910,Highway Lighting
+2920,Sign Lighting
+2930,"Post Mounted Signs, Type A"
+2931,"Post Mounted Signs, Type B"
+2932,"Post Mounted Signs, Type C"
+2933,"Post Mounted Signs, Type D"
+2934,"Post Mounted Signs, Type E"
+2935,"Post Mounted Signs, Type F"
+2936,Structure Mounted Signs
+2937,Delineation Devices
+2938,Distance Markers
+2940,"Reset Post Mounted Signs, Type A"
+2941,Rigid Delineator Posts
+2942,Wood Delineator Posts
+2943,"Delineator Bracket, Type A"
+2944,"Delineator Bracket, Type C"
+2945,"Reset Post Mounted Signs, Type F"
+2946,"Delineator Bracket, Type F"
+2948,Steel Sign Structure
+2951,Traffic Signal Supports
+2952,Controller Assembly
+2953,Traffic Signal Systems
+2954,Electrical Distribution
+2955,Signal Heads
+2956,Detectors
+2957,Traffic Signal Communications
+2960,Hot Thermoplastic Pavement Markings
+2961,Cold Plastic Pavement Markings or Legends
+2962,Waterborne Pavement Markings
+2963,Pavement Marking Removal
+2964,Epoxy Pavement Markings
+2965,Preformed Thermoplastic Pavement Markings
+2966,Snowplowable Raised Pavement Markers
+2970,"Remove Post Mounted Signs, Type A"
+2971,"Remove Post Mounted Signs, Type B"
+2972,"Remove Post Mounted Signs, Type C"
+2974,"Remove Post Mounted Signs, Type E"
+2975,"Remove Post Mounted Signs, Type F"
+3001,Cement Concrete Structures
+3002,Reinforcement Bars
+3003,Dowel Holes
+3005,Piles
+3006,Drilled Caissons
+3008,Preformed Neoprene Compression Joint Seal for Bridges
+3011,Open Steel Beam Bridge Flooring
+3012,Pedestrian Railing
+3013,Aluminum Bridge Railing
+3014,Steel Bridge Railing
+3015,Protective Barrier
+3016,Protective Fence
+3017,Pressure Mortar Pointing and Surfacing
+3018,Removal of Existing Bridges or Culverts
+3019,Protective Coating for Reinforced Concrete Surfaces
+3020,Tooth Expansion Dam with Drain Trough
+3021,Armored Preformed Neoprene Compression Dam
+3022,Steel Bridge Hand Rail
+3023,Aluminum Bridge Hand Railing
+3025,Modification of Existing Parapets
+3026,Neoprene Strip Seal Dam
+3040,Concrete Bridge Deck Repair
+3041,Scarification
+3042,Latex Modified Mortar or Concrete Wearing Surface
+3050,Steel Bridge Superstructure
+3051,Downspouting
+3056,Fabricated Structural Steel
+3070,Painting Existing Structural Steel
+3071,Spot/Zone Maintenance Painting of Existing Structural Steel
+3080,Prestressed Concrete Bridge Superstructures
+3085,Precast Reinforced Concrete Box Culvert
+3086,Sound Barriers
+3087,PA HT Bridge Barrier
+3088,PA Type 10M Bridge Barrier
+3089,PA Bridge Barrier
+3090,"Repair, Rebuild, Replace, Reset & Remove"
+3091,Epoxy Injection Crack Seal
+3999,Trainees
+9000,Category 5 Central Office Issued Master Items
