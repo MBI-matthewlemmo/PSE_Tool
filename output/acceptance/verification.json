@@ -1,0 +1,22 @@
+{
+  "project_id": "55cd3525b4944129a75fa16c70ff1ad5",
+  "release_id": "4f9facfc49cc46aca39d71796a1ef08f",
+  "snapshot_hash": "cf10a02725e7a880bc76d2f6b98890476fac61611609a8a4cb6db6c35a4764cd",
+  "totals": {
+    "bid_total": "1540.00",
+    "allowances": "100.00",
+    "non_bid": "0.00",
+    "base_estimate": "1640.00",
+    "contingency": "0.00",
+    "contract_total": "1640.00",
+    "project_total": "1640.00"
+  },
+  "assertions": [
+    "unreviewed release held",
+    "independent layered review",
+    "quantity revision reopened affected reviews",
+    "unrelated item approval preserved",
+    "current rereview accepted",
+    "evidence included in immutable release"
+  ]
+}

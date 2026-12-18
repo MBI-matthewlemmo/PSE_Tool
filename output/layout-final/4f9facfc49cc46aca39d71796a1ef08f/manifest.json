@@ -1,0 +1,215 @@
+{
+  "release_id": "4f9facfc49cc46aca39d71796a1ef08f",
+  "snapshot_hash": "cf10a02725e7a880bc76d2f6b98890476fac61611609a8a4cb6db6c35a4764cd",
+  "project": {
+    "created_at": "2026-10-06T19:21:22.120797+00:00",
+    "created_by": "73f678dbc3bf4ff989c1de6c75848328",
+    "demo": true,
+    "district": "06",
+    "estimate_date": "2026-10-06",
+    "id": "55cd3525b4944129a75fa16c70ff1ad5",
+    "name": "Acceptance example \u00b7 not for construction",
+    "version": 22
+  },
+  "version": 22,
+  "issued": "2026-10-06T19:21:23.067327+00:00",
+  "totals": {
+    "allowances": "100.00",
+    "base_estimate": "1640.00",
+    "bid_total": "1540.00",
+    "contingency": "0.00",
+    "contract_total": "1640.00",
+    "non_bid": "0.00",
+    "project_total": "1640.00"
+  },
+  "documents": [
+    {
+      "name": "quantities-estimate.xlsx",
+      "sha256": "067674c67d56fd2efc975719a420df123041437b968dbfe84e214839d5085306"
+    },
+    {
+      "name": "specifications.docx",
+      "sha256": "bcb381c4d0c5a30f269502f529425dc1f499f1b550fec5fe865e1c2f7d5d37a3"
+    },
+    {
+      "name": "review-summary.pdf",
+      "sha256": "8d64cb51dea05679698ea247ccf63d0444615b4d8d65417b4a6edd6a3968d378"
+    }
+  ],
+  "evidence": [
+    {
+      "quantity_id": "c931dcc79ac84d01a7d785525336bd4c",
+      "design_revision": "A",
+      "source_import_id": null,
+      "source_hash": null,
+      "evidence_ids": [],
+      "evidence_note": "Illustrative lump-sum scope for acceptance testing."
+    },
+    {
+      "quantity_id": "190f8c940d714355935cbc726a7245aa",
+      "design_revision": "B",
+      "source_import_id": null,
+      "source_hash": null,
+      "evidence_ids": [
+        "1c0dd8136cf54c7ebd2ee08805ea86ba"
+      ],
+      "evidence_note": "Revised illustrative extent: 12 feet \u00d7 3 feet = 36 square feet."
+    }
+  ],
+  "attachments": [
+    {
+      "source_id": "1c0dd8136cf54c7ebd2ee08805ea86ba",
+      "included": true,
+      "member": "evidence/1c0dd8136cf54c7ebd2ee08805ea86ba-sample-measurement.txt",
+      "sha256": "d3886085d31a74eefada3f676cc2333b558cc1fe01e9cd83613b1c6acd3bb0a1",
+      "size": 81
+    }
+  ],
+  "source_package": [
+    {
+      "authority": "PennDOT reference; project applicability requires verification",
+      "description": "Preserved local reference. Status, effective dates, amendments, and applicability must be reviewed before use.",
+      "id": "a27901d7807e4d11adce4f5423453863",
+      "name": "PennDOT Publication 408 \u2014 2026 initial edition",
+      "path": "Old/408_2026_ie.pdf",
+      "project_id": null,
+      "sha256": "8d12bb4bfaf5d1d40a8c54e9a15e8b30e2c356abc869871625e73651396b59a3",
+      "verified": false,
+      "version": "2026 initial"
+    },
+    {
+      "authority": "PennDOT reference; project applicability requires verification",
+      "description": "Preserved local reference. Status, effective dates, amendments, and applicability must be reviewed before use.",
+      "id": "029443a7e6b049d396da4c4fb1b2c0b9",
+      "name": "PennDOT Publication 408 \u2014 2020 Change 11",
+      "path": "Old/408_2020_11.pdf",
+      "project_id": null,
+      "sha256": "64026a9559749e3cd29ded36637c4ad2e0f1b4315ad20ce03978619bf6596bd1",
+      "verified": false,
+      "version": "2020 Change 11"
+    },
+    {
+      "authority": "PennDOT reference; project applicability requires verification",
+      "description": "Preserved local reference. Status, effective dates, amendments, and applicability must be reviewed before use.",
+      "id": "2c0c8e3b7b4141e3a201a537e8166f21",
+      "name": "Archived ECMS Section 0201 item extract",
+      "path": "Old/ECMS_0201_Items.csv",
+      "project_id": null,
+      "sha256": "0166ff4886e2dad9ed4c58530f434b606c7d77bc118a7f45d1fb54aa141028f1",
+      "verified": false,
+      "version": "local extract"
+    },
+    {
+      "authority": "PennDOT reference; project applicability requires verification",
+      "description": "Preserved local reference. Status, effective dates, amendments, and applicability must be reviewed before use.",
+      "id": "ba2b4132742a4326a1cbc2689248eca6",
+      "name": "Archived District 06 bid-price extract",
+      "path": "Old/PDDownloadFile.csv",
+      "project_id": null,
+      "sha256": "f02f482a38de187b2a108f592ce0fc34da75b2a9599a05ff645cf8693cf6a236",
+      "verified": false,
+      "version": "2022\u20132025 local extract"
+    },
+    {
+      "authority": "project example; not verified regulatory policy",
+      "description": "Byte-identical project example copied with source path and hash in resources/manifest.json.",
+      "id": "df1491b1a2b340c9b2cfd7c11704429b",
+      "name": "Blair_Mill_Ph3_CADD_Comments_Sign_Tab_Reconciliation.xlsx",
+      "path": "resources/project-examples/Blair_Mill_Ph3_CADD_Comments_Sign_Tab_Reconciliation.xlsx",
+      "project_id": null,
+      "sha256": "9fc5b215c9ba371b531e3ab187156f21fb828f358b614b9fca0c6e5972aebc35",
+      "verified": false
+    },
+    {
+      "authority": "project example; not verified regulatory policy",
+      "description": "Byte-identical project example copied with source path and hash in resources/manifest.json.",
+      "id": "f30e914b694b4badbcbc1485271b817d",
+      "name": "pavement_layers_by_segment_offset.xlsx",
+      "path": "resources/project-examples/pavement_layers_by_segment_offset.xlsx",
+      "project_id": null,
+      "sha256": "b387aa60edf880b698348491a28e36b2af9a997d3de244f0ee9a0054f34d2519",
+      "verified": false
+    },
+    {
+      "authority": "project example; not verified regulatory policy",
+      "description": "Byte-identical project example copied with source path and hash in resources/manifest.json.",
+      "id": "8d1636698b2e48be91dd312a427fba1d",
+      "name": "HLR_ADA Book2.xlsx",
+      "path": "resources/project-examples/HLR_ADA Book2.xlsx",
+      "project_id": null,
+      "sha256": "47ae53151a9aa1cfcaf926a534d4a6d4215ab783c1cee65de4aa79972310cd2f",
+      "verified": false
+    },
+    {
+      "authority": "project example; not verified regulatory policy",
+      "description": "Byte-identical project example copied with source path and hash in resources/manifest.json.",
+      "id": "344f483830994e43846b3942d42d5244",
+      "name": "PennDOT_HOP397809_Comments.xlsx",
+      "path": "resources/project-examples/PennDOT_HOP397809_Comments.xlsx",
+      "project_id": null,
+      "sha256": "d93890919fbaf8cee6909d5b26d6cf0f0986429edcd8c04da30c00d1b88fdc7c",
+      "verified": false
+    },
+    {
+      "authority": "project example; not verified regulatory policy",
+      "description": "Byte-identical project example copied with source path and hash in resources/manifest.json.",
+      "id": "ac9da8e6de464ed5b806d4efea6d9216",
+      "name": "HLR PH1_Sign PM Plans_08.05.2026.pdf",
+      "path": "resources/project-examples/HLR PH1_Sign PM Plans_08.05.2026.pdf",
+      "project_id": null,
+      "sha256": "2c6345cbc6f65f4a9b0f62cbe795b3e5f309bacca6e2e79eb1432c39156d99e3",
+      "verified": false
+    },
+    {
+      "authority": "project example; not verified regulatory policy",
+      "description": "Byte-identical project example copied with source path and hash in resources/manifest.json.",
+      "id": "ce91e4907b134ef08db9fdc401500fb7",
+      "name": "HLR PH1_Sign PM Plans_08.17.20261.pdf",
+      "path": "resources/project-examples/HLR PH1_Sign PM Plans_08.17.20261.pdf",
+      "project_id": null,
+      "sha256": "8ce36e1224e9192b98e44e91b3b8ea54c7575b5b45130a58f263993166aa37ca",
+      "verified": false
+    },
+    {
+      "authority": "project example; not verified regulatory policy",
+      "description": "Byte-identical project example copied with source path and hash in resources/manifest.json.",
+      "id": "21dddf30a400460bb8efa718ffa3e161",
+      "name": "02-462026 BMILL_PH3_MPT_GenNotes.pdf",
+      "path": "resources/project-examples/02-462026 BMILL_PH3_MPT_GenNotes.pdf",
+      "project_id": null,
+      "sha256": "85fa99687d1e25abc67ed078d84378e67a8e18a5198ae498c82bd70cc4f51749",
+      "verified": false
+    },
+    {
+      "authority": "project example; not verified regulatory policy",
+      "description": "Byte-identical project example copied with source path and hash in resources/manifest.json.",
+      "id": "c074738975e241e49b228d02d39fd6b0",
+      "name": "d-4401.xlsm",
+      "path": "resources/project-examples/d-4401.xlsm",
+      "project_id": null,
+      "sha256": "c5cc22b0049eebf6ba643a9448f97798d5207b2eec184cbc516487cac5faedd3",
+      "verified": false
+    },
+    {
+      "authority": "project example; not verified regulatory policy",
+      "description": "Byte-identical project example copied with source path and hash in resources/manifest.json.",
+      "id": "7a1ca9d06c6a4007b0901315564a1436",
+      "name": "cs-4401.xlsm",
+      "path": "resources/project-examples/cs-4401.xlsm",
+      "project_id": null,
+      "sha256": "e9b7de7a8c42852c892f3d06860824c02f6f1d8ce519a0651890c6db1e564920",
+      "verified": false
+    },
+    {
+      "authority": "project evidence",
+      "description": "Sample measurement evidence, not actual project work.",
+      "id": "1c0dd8136cf54c7ebd2ee08805ea86ba",
+      "local_path": "data/evidence/55cd3525b4944129a75fa16c70ff1ad5/1c0dd8136cf54c7ebd2ee08805ea86ba.txt",
+      "name": "sample-measurement.txt",
+      "path": "data/evidence/55cd3525b4944129a75fa16c70ff1ad5/1c0dd8136cf54c7ebd2ee08805ea86ba.txt",
+      "project_id": "55cd3525b4944129a75fa16c70ff1ad5",
+      "sha256": "d3886085d31a74eefada3f676cc2333b558cc1fe01e9cd83613b1c6acd3bb0a1",
+      "verified": false
+    }
+  ]
+}
