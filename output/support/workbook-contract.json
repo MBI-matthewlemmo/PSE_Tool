@@ -1,0 +1,180 @@
+{
+  "tables": [
+    {
+      "collection": "items",
+      "fields": [
+        "code",
+        "description",
+        "unit",
+        "historical_status",
+        "mapping_status",
+        "section_number",
+        "section_title",
+        "matched_payment_refs",
+        "bid_observation_count",
+        "item_id",
+        "prefix",
+        "suffix",
+        "original_unit",
+        "current_ecms_verified",
+        "discipline",
+        "prefix_description",
+        "use_from",
+        "use_to",
+        "date_source_row",
+        "section_id",
+        "section_pdf_start",
+        "mapping_note",
+        "section_payment_refs",
+        "matched_requirement_ids",
+        "payment_match_basis",
+        "catalog_source_id",
+        "catalog_source_row",
+        "source_schema",
+        "review_flags"
+      ],
+      "rows": 12530,
+      "table": "Ledger_items"
+    },
+    {
+      "collection": "sections",
+      "fields": [
+        "number",
+        "title",
+        "division",
+        "kind",
+        "pdf_start",
+        "pdf_end",
+        "description_summary",
+        "materials_summary",
+        "construction_summary",
+        "measurement_summary",
+        "payment_summary",
+        "section_id",
+        "support_key",
+        "requirement_count",
+        "printed_start",
+        "printed_end",
+        "toc_title",
+        "toc_page_count",
+        "page_count_matches_toc",
+        "source_id",
+        "testing_summary",
+        "acceptance_summary",
+        "certification_summary",
+        "submittals_summary",
+        "warranty_summary",
+        "summary_basis"
+      ],
+      "rows": 360,
+      "table": "Ledger_sections"
+    },
+    {
+      "collection": "requirements",
+      "fields": [
+        "clause_ref",
+        "heading",
+        "categories",
+        "summary",
+        "text",
+        "pdf_pages",
+        "printed_pages",
+        "requirement_id",
+        "section_id",
+        "clause_id",
+        "section_number",
+        "part",
+        "parts",
+        "section_references",
+        "source_id",
+        "locator_basis",
+        "locator_warning",
+        "context_ref",
+        "context_pdf_pages"
+      ],
+      "rows": 9909,
+      "table": "Ledger_requirements"
+    },
+    {
+      "collection": "relationships",
+      "fields": [
+        "clause_ref",
+        "relationship_type",
+        "parent_work",
+        "related_work",
+        "conditions_and_exceptions",
+        "target_section_refs",
+        "applicable_item_codes",
+        "pdf_pages",
+        "printed_pages",
+        "relationship_id",
+        "section_id",
+        "requirement_id",
+        "context_ref",
+        "source_id",
+        "interpretation_status",
+        "relationship_group_id",
+        "part",
+        "parts"
+      ],
+      "rows": 3678,
+      "table": "Ledger_relationships"
+    },
+    {
+      "collection": "bids",
+      "fields": [
+        "item_code",
+        "description",
+        "project",
+        "district",
+        "letting_date",
+        "quantity",
+        "unit",
+        "bid_rank",
+        "unit_price",
+        "source_id",
+        "source_row",
+        "bidder_name",
+        "bid_id"
+      ],
+      "rows": 103,
+      "table": "Ledger_bids"
+    },
+    {
+      "collection": "coverage",
+      "fields": [
+        "category",
+        "subject",
+        "count",
+        "detail",
+        "section_id",
+        "pdf_page",
+        "coverage_id"
+      ],
+      "rows": 1005,
+      "table": "Ledger_coverage"
+    }
+  ],
+  "sourceTable": {
+    "sheet": "Read Me",
+    "row": 28,
+    "fields": [
+      "source_id",
+      "filename",
+      "relative_path",
+      "sha256",
+      "bytes",
+      "role",
+      "edition",
+      "effective_date",
+      "pdf_pages",
+      "currency"
+    ],
+    "rows": 7
+  },
+  "dateFields": [
+    "use_from",
+    "use_to",
+    "letting_date"
+  ]
+}

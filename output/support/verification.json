@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "checks": [
+    "1,522 PDF pages retained",
+    "Every page has a unique contiguous one-based PDF locator",
+    "343 numbered specification sections retained",
+    "No duplicate numbered specification sections",
+    "12,530 unique exact item codes",
+    "Mapping counts reconcile to all item codes",
+    "Legacy prefixes are not rewritten",
+    "Historical activity never presented as current ECMS verification",
+    "All catalog descriptions, code parts, units, statuses, and source lines match original cleaned catalog",
+    "Only the seven detail records supply use dates; all other use dates remain missing",
+    "Every assigned page body survives in Requirements, with whitespace-only differences",
+    "Preface, all specification pages, appendices, DSPs, transmittal, and change index assigned",
+    "Only the three supplied TOC discrepancies are recorded",
+    "Missing referenced DSP bodies recorded explicitly",
+    "Mixed-case, alternate-punctuation, and deep nested headings retained",
+    "Steel post separate pay work retains sign-price exclusion and post payment clause",
+    "Key conditional incidental and separate-payment wording preserved for Sections 201, 601, 930, and 960",
+    "No negated separate-payment phrase presented as an affirmative relationship",
+    "All 103 historical bids match original download exactly",
+    "Bid coverage is exactly six codes in District 06",
+    "Every retained source fingerprint matches unchanged source bytes",
+    "Every CSV field and row matches the consolidated JSON",
+    "Saved workbook contains six data tables plus source inventory and field dictionary",
+    "Every native Excel table retains filters",
+    "Workbook source inventory matches exact source hashes and CSV/JSON metadata",
+    "Workbook PDF hyperlinks resolve to the supplied workspace source",
+    "All saved workbook data cells match JSON, with typed dates/numbers and frozen headers"
+  ],
+  "counts": {
+    "pages": 1522,
+    "items": 12530,
+    "sections": 360,
+    "requirements": 9909,
+    "relationships": 3678,
+    "bids": 103,
+    "coverage": 1005
+  },
+  "limitations": [
+    "Later 2026 changes unchecked",
+    "Current ECMS activity unverified",
+    "Three source TOC page-count discrepancies",
+    "Six referenced DSP bodies absent from supplied PDF",
+    "PDF formulas/flowcharts require original layout"
+  ],
+  "visual_review": {
+    "passed": true,
+    "tabs": [
+      "Item Ledger",
+      "Section Reference",
+      "Requirements",
+      "Relationships",
+      "Bid History",
+      "Coverage",
+      "Read Me"
+    ],
+    "method": "All data cells independently verified in saved XML; style-preserving bounded excerpts from every saved worksheet reopened and visually reviewed",
+    "links": "Native PDF and internal requirement hyperlinks verified",
+    "complete_text": "Retained in cells; compact display rows require formula bar or expanded row height"
+  }
+}
