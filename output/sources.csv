@@ -1,0 +1,8 @@
+﻿source_id,filename,relative_path,sha256,bytes,role,edition,effective_date,pdf_pages,currency
+PUB408-2026-IE,408_2026_ie.pdf,Old/408_2026_ie.pdf,8d12bb4bfaf5d1d40a8c54e9a15e8b30e2c356abc869871625e73651396b59a3,32645725,2026 Initial Edition specification baseline,2026 Initial Edition,2026-04-10,1522,Later 2026 changes unchecked
+CATALOG-CLEAN,item-catalog.json,workbooks/quantity-standard/item-catalog.json,456fbabef85fbc6ca80111ad61c79b1cd9c84bf6b6d5e6e4d027116c00e044c6,9974534,Cleaned historical item catalog,,,,Historical local export; current ECMS unverified
+CATALOG-QUALITY,catalog-quality.json,workbooks/quantity-standard/catalog-quality.json,3c239f983a278083fb86002e40d0e06afaa6301677a139dbfb8d60f3ebbced2e,248304,Catalog validation and rejection provenance,,,,Historical local export; current ECMS unverified
+ECMS-MASTER,ECMS_Complete_Master_Items.csv,Old/ECMS_Complete_Master_Items.csv,8aa937abae3b702d9a6941081fc1448ed7e73802b0d95417376e73bc917fd61c,11924645,Original shifted historical master export,,,,Historical local export; current ECMS unverified
+ECMS-0201,ECMS_0201_Items.csv,Old/ECMS_0201_Items.csv,0166ff4886e2dad9ed4c58530f434b606c7d77bc118a7f45d1fb54aa141028f1,589,Detailed Section 0201 item dates,,,,Historical local export; current ECMS unverified
+ECMS-PREFIX,ECMS_Prefix_Knowledge_Base.csv,Old/ECMS_Prefix_Knowledge_Base.csv,06d9c4781b0fd7121ee9642efe81f47aaa20d919d09f15c791943a4d152caed7,23263,Historical prefix descriptions,,,,Historical local export; current ECMS unverified
+BIDS-PD-DOWNLOAD,PDDownloadFile.csv,Old/PDDownloadFile.csv,f02f482a38de187b2a108f592ce0fc34da75b2a9599a05ff645cf8693cf6a236,9555,Original District 06 bid observations,,,,Historical local export; current ECMS unverified

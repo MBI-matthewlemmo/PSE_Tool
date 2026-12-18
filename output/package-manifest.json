@@ -1,0 +1,42 @@
+{
+  "Pub408-2026-Item-Ledger.xlsx": {
+    "bytes": 6081748,
+    "sha256": "d3077d5e608a7500e933d14624e41516f669c44d214ea22a3306be6b5aea3c8e"
+  },
+  "Pub408-2026-Ledger.json": {
+    "bytes": 56915041,
+    "sha256": "34f0b132c3514851a8317dcea9e2b75ca7aa4b7869cbe2127e0adf0d3485cfa4"
+  },
+  "items.csv": {
+    "bytes": 6917102,
+    "sha256": "738e87708b683e8da1487425fe527848b66b0e3aada7b58ee2d714405b17378a"
+  },
+  "sections.csv": {
+    "bytes": 1642091,
+    "sha256": "f5b4ef15bdc020a543200563e915a60590aa6c52c38dab73d20725590e94a123"
+  },
+  "requirements.csv": {
+    "bytes": 10380125,
+    "sha256": "197e9cb98c3b77f8c9fe14877df1540e1f4fe9f2bf93ec9ca6def538bc12c56b"
+  },
+  "relationships.csv": {
+    "bytes": 4819125,
+    "sha256": "3caf90b44befc74b788ac2e59e98568423f5a7daea24d552d6087a212c9dad44"
+  },
+  "bids.csv": {
+    "bytes": 12169,
+    "sha256": "ca836d1abc2680bdaa3d8a87cc80c4cb45669384d84da5a61966687cfc344742"
+  },
+  "sources.csv": {
+    "bytes": 1733,
+    "sha256": "ee962ace706749b96ec1f47aec458b5db478b8408ddd6bbe0b2e17e2abb83fa3"
+  },
+  "coverage.csv": {
+    "bytes": 164432,
+    "sha256": "493e97c8c5cd67731dc528375a4b70e2cdfa2d76fd3598315519ce347fabd33a"
+  },
+  "README.md": {
+    "bytes": 4186,
+    "sha256": "d239d6bb63d9d4617669a9720ec6950e50eac7ead6ba1f922cf05b89bc758d02"
+  }
+}
